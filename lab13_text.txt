@@ -1,0 +1,2053 @@
+﻿INT4211 â€“ Láº¬P TRÃŒNH TRÃŠN CÃC THIáº¾T Bá»Š DI Äá»˜NG  Â·  HÆ¯á»šNG DáºªN THá»°C HÃ€NH
+LAB A13
+SQLite (2): CRUD hoÃ n chá»‰nh
+Tuáº§n 13 Â· 150 phÃºt online + tá»± lÃ m á»Ÿ nhÃ  Â· CÃ¡ nhÃ¢n Â· Java + XML Â· Äá» cÆ°Æ¡ng: má»¥c 5.4â€“5.5 Â· CLO2, CLO3
+0. Tá»•ng quan
+BÃ i nÃ y 
+ná»‘i tháº³ng vÃ o Lab A12
+. á»ž A12 báº¡n má»›i lÃ m Ä‘Æ°á»£c chá»¯ C vÃ  chá»¯ R cá»§a CRUD: thÃªm vÃ o cÆ¡ sá»Ÿ dá»¯ liá»‡u vÃ  Ä‘á»c ra. HÃ´m nay lÃ m ná»‘t chá»¯ U (sá»­a) vÃ  chá»¯ D (xÃ³a), cá»™ng thÃªm tÃ¬m kiáº¿m vÃ  sáº¯p xáº¿p.
+Äiá»ƒm khÃ³ cá»§a bÃ i 
+khÃ´ng pháº£i cÃ¢u lá»‡nh SQL
+ â€” 
+update
+ vÃ  
+delete
+ má»—i hÃ m chá»‰ má»™t dÃ²ng. Äiá»ƒm khÃ³ náº±m á»Ÿ ba chá»—: biáº¿t dÃ²ng nÃ o Ä‘ang Ä‘Æ°á»£c sá»­a (quáº£n lÃ½ 
+id
+), nÃ¢ng cáº¥p cáº¥u trÃºc báº£ng mÃ  khÃ´ng lÃ m máº¥t dá»¯ liá»‡u cÅ© cá»§a ngÆ°á»i dÃ¹ng, vÃ  khÃ´ng Ä‘á»ƒ dá»¯ liá»‡u nháº­p sai lá»t xuá»‘ng cÆ¡ sá»Ÿ dá»¯ liá»‡u.
+Má»¥c tiÃªu â€” sau bÃ i lab, báº¡n cÃ³ thá»ƒ:
+Viáº¿t Ä‘á»§ bá»‘n tÃ¡c vá»¥ CRUD trong má»™t lá»›p DAO, má»—i tÃ¡c vá»¥ tráº£ vá» giÃ¡ trá»‹ cho biáº¿t nÃ³ cÃ³ tháº­t sá»± xáº£y ra hay khÃ´ng.
+Giáº£i thÃ­ch vÃ¬ sao 
+update
+ vÃ  
+delete
+ tráº£ vá» 
+0
+ chá»© khÃ´ng nÃ©m ngoáº¡i lá»‡ khi khÃ´ng tÃ¬m tháº¥y dÃ²ng nÃ o.
+Viáº¿t 
+onUpgrade
+ dÃ¹ng 
+ALTER TABLE
+ Ä‘á»ƒ thÃªm cá»™t má»›i mÃ  
+giá»¯ nguyÃªn dá»¯ liá»‡u cÅ©
+.
+TÃ¬m kiáº¿m báº±ng 
+LIKE
+ vá»›i dáº¥u 
+%
+ Ä‘áº·t trong tham sá»‘, khÃ´ng ná»‘i vÃ o cÃ¢u SQL.
+Lá»c tÃªn cá»™t dÃ¹ng cho 
+ORDER BY
+ qua má»™t danh sÃ¡ch tráº¯ng, vÃ¬ dáº¥u 
+?
+ khÃ´ng thay Ä‘Æ°á»£c tÃªn cá»™t.
+DÃ¹ng chung 
+má»™t mÃ n hÃ¬nh Form
+ cho cáº£ thÃªm má»›i láº«n sá»­a, phÃ¢n biá»‡t báº±ng dá»¯ liá»‡u nháº­n qua 
+Intent
+.
+Gom nhiá»u lá»‡nh xÃ³a vÃ o 
+má»™t giao dá»‹ch
+ báº±ng 
+beginTransaction
+ / 
+setTransactionSuccessful
+ / 
+endTransaction
+.
+Kiá»ƒm tra dá»¯ liá»‡u nháº­p á»Ÿ cáº£ ba lá»›p: giao diá»‡n, mÃ£ Java, vÃ  rÃ ng buá»™c cá»§a cÆ¡ sá»Ÿ dá»¯ liá»‡u.
+Sáº£n pháº©m pháº£i ná»™p
+#
+Sáº£n pháº©m
+Ghi chÃº
+1
+Repo GitHub 
+A13_<MSSV>
+App "Quáº£n lÃ½ sinh viÃªn" Ä‘á»§ bá»‘n tÃ¡c vá»¥ CRUD + Ã´ tÃ¬m kiáº¿m + ba kiá»ƒu sáº¯p xáº¿p
+2
+BÃ¡o cÃ¡o ngáº¯n (Word/PDF)
+Báº£ng 10 tÃ¬nh huá»‘ng kiá»ƒm thá»­ + áº£nh chá»¥p Database Inspector 
+trÆ°á»›c vÃ  sau
+ khi nÃ¢ng 
+DB_VERSION
+3
+Video demo â‰¤ 2 phÃºt
+Báº¯t buá»™c cÃ³ cáº£nh sá»­a má»™t dÃ²ng, táº¯t háº³n app, má»Ÿ láº¡i â€” thay Ä‘á»•i váº«n cÃ²n
+Chuáº©n bá»‹ trÆ°á»›c khi lÃ m
+Má»Ÿ project 
+A13
+ cá»§a báº¡n. BÃ i nÃ y lÃ m tiáº¿p trÃªn chÃ­nh nÃ³, khÃ´ng táº¡o project má»›i.
+Náº¿u A12 chÆ°a xong, táº£i báº£n máº«u cá»§a giáº£ng viÃªn vá» rá»“i hÃ£y báº¯t Ä‘áº§u â€” náº¿u khÃ´ng báº¡n sáº½ máº¥t cáº£ buá»•i lÃ m láº¡i bÃ i cÅ©.
+Má»Ÿ sáºµn 
+Database Inspector
+: 
+View â†’ Tool Windows â†’ App Inspection â†’ Database Inspector
+ khi app Ä‘ang cháº¡y.
+Pháº§n 1. Bá»‘n chá»¯ cÃ¡i cá»§a CRUD (â‰ˆ 10 phÃºt)
+CRUD lÃ  bá»‘n viá»‡c mÃ  má»i á»©ng dá»¥ng cÃ³ dá»¯ liá»‡u Ä‘á»u pháº£i lÃ m. Báº£ng dÆ°á»›i Ä‘á»‘i chiáº¿u bá»‘n viá»‡c Ä‘Ã³ vá»›i bá»‘n hÃ m cá»§a 
+SQLiteDatabase
+.
+Chá»¯
+SQL
+HÃ m Android
+GiÃ¡ trá»‹ tráº£ vá»
+Há»c á»Ÿ lab
+C â€” Create
+INSERT
+insert(báº£ng, null, values)
+id má»›i, hoáº·c 
+âˆ’1
+ náº¿u vi pháº¡m rÃ ng buá»™c
+A12
+R â€” Read
+SELECT
+query(...)
+ / 
+rawQuery(...)
+Cursor
+A12
+U â€” Update
+UPDATE
+update(báº£ng, values, where, args)
+sá»‘ dÃ²ng Ä‘Ã£ sá»­a
+A13
+D â€” Delete
+DELETE
+delete(báº£ng, where, args)
+sá»‘ dÃ²ng Ä‘Ã£ xÃ³a
+A13
+1.1. VÃ¬ sao con sá»‘ tráº£ vá» láº¡i quan trá»ng
+insert
+ bÃ¡o lá»—i báº±ng cÃ¡ch tráº£ vá» 
+âˆ’1
+ â€” Ä‘iá»u nÃ y A12 Ä‘Ã£ dáº¡y. NhÆ°ng 
+update
+ vÃ  
+delete
+ thÃ¬ 
+khÃ´ng bao giá» tráº£ vá» sá»‘ Ã¢m
+. Khi má»‡nh Ä‘á» 
+WHERE
+ khÃ´ng khá»›p dÃ²ng nÃ o, chÃºng tráº£ vá» 
+0
+.
+Sá»‘ 0 khÃ´ng pháº£i lÃ  lá»—i theo nghÄ©a cá»§a Java. KhÃ´ng cÃ³ ngoáº¡i lá»‡ nÃ o Ä‘Æ°á»£c nÃ©m, Logcat khÃ´ng in gÃ¬, app cháº¡y tiáº¿p bÃ¬nh thÆ°á»ng. Náº¿u báº¡n khÃ´ng kiá»ƒm tra giÃ¡ trá»‹ tráº£ vá», ngÆ°á»i dÃ¹ng báº¥m LÆ°u, mÃ n hÃ¬nh Ä‘Ã³ng láº¡i, vÃ  
+khÃ´ng cÃ³ gÃ¬ thay Ä‘á»•i
+ â€” mÃ  khÃ´ng ai biáº¿t.
+Lá»—i tá»‘n thá»i gian nháº¥t cá»§a bÃ i nÃ y
+Triá»‡u chá»©ng: báº¥m Cáº­p nháº­t, khÃ´ng bÃ¡o lá»—i, nhÆ°ng dá»¯ liá»‡u váº«n nhÆ° cÅ©.
+NguyÃªn nhÃ¢n (90% cÃ¡c trÆ°á»ng há»£p): Ä‘á»‘i tÆ°á»£ng 
+SinhVien
+ cÃ³ 
+id
+ báº±ng 0 hoáº·c âˆ’1, nÃªn 
+WHERE id = ?
+ khÃ´ng khá»›p dÃ²ng nÃ o.
+CÃ¡ch tÃ¬m ra trong 10 giÃ¢y: in giÃ¡ trá»‹ tráº£ vá» cá»§a 
+update
+ ra Logcat. Tháº¥y sá»‘ 0 lÃ  biáº¿t ngay.
+1.2. VÃ¬ sao luÃ´n dÃ¹ng id trong má»‡nh Ä‘á» WHERE
+Viáº¿t 
+WHERE ma_sv = ?
+ cÅ©ng cháº¡y Ä‘Æ°á»£c, vÃ  nhiá»u báº¡n sáº½ lÃ m váº­y vÃ¬ nÃ³ quen thuá»™c hÆ¡n. NhÆ°ng nÃ³ há»ng ngay khi mÃ n hÃ¬nh sá»­a cho phÃ©p ngÆ°á»i dÃ¹ng 
+Ä‘á»•i chÃ­nh mÃ£ sinh viÃªn
+: báº¡n gá»­i mÃ£ má»›i xuá»‘ng Ä‘á»ƒ tÃ¬m dÃ²ng cÅ©, vÃ  khÃ´ng tÃ¬m tháº¥y.
+id
+ lÃ  khÃ³a chÃ­nh do SQLite cáº¥p, 
+khÃ´ng bao giá» Ä‘á»•i
+ trong suá»‘t Ä‘á»i cá»§a dÃ²ng dá»¯ liá»‡u.
+Má»i trÆ°á»ng khÃ¡c â€” ká»ƒ cáº£ mÃ£ sinh viÃªn â€” Ä‘á»u cÃ³ thá»ƒ bá»‹ ngÆ°á»i dÃ¹ng sá»­a.
+Má»™t má»‡nh Ä‘á» 
+WHERE id = ?
+ chá»‰ khá»›p Ä‘Ãºng má»™t dÃ²ng. KhÃ´ng cÃ³ rá»§i ro sá»­a nháº§m.
+Pháº§n 2. NÃ¢ng cáº¥p cÆ¡ sá»Ÿ dá»¯ liá»‡u (â‰ˆ 25 phÃºt)
+A13 thÃªm má»™t cá»™t má»›i vÃ o báº£ng 
+sinh_vien
+: cá»™t 
+email
+. Nghe Ä‘Æ¡n giáº£n, nhÆ°ng Ä‘Ã¢y lÃ  pháº§n dá»… lÃ m há»ng dá»¯ liá»‡u ngÆ°á»i dÃ¹ng nháº¥t.
+2.1. VÃ¬ sao khÃ´ng Ä‘Æ°á»£c DROP TABLE
+á»ž A12, 
+onUpgrade
+ viáº¿t tháº¿ nÃ y:
+// CÃCH Cá»¦A A12 â€” chá»‰ cháº¥p nháº­n Ä‘Æ°á»£c khi app chÆ°a phÃ¡t hÃ nh
+@Override
+public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    db.execSQL("DROP TABLE IF EXISTS " + TABLE);
+    onCreate(db);
+}
+CÃ¡ch Ä‘Ã³ 
+xÃ³a sáº¡ch dá»¯ liá»‡u
+ má»—i láº§n cáº¥u trÃºc báº£ng thay Ä‘á»•i. LÃºc Ä‘ang há»c thÃ¬ tiá»‡n, vÃ¬ báº¡n chá»‰ cÃ³ ba dÃ²ng dá»¯ liá»‡u máº«u. NhÆ°ng hÃ£y tÆ°á»Ÿng tÆ°á»£ng má»™t á»©ng dá»¥ng ghi chÃº lÃ m váº­y: ngÆ°á»i dÃ¹ng cáº­p nháº­t app vÃ  máº¥t háº¿t ghi chÃº Ä‘Ã£ viáº¿t hai nÄƒm.
+Há»™i Ä‘á»“ng báº£o vá»‡ Ä‘á»“ Ã¡n 
+sáº½ há»i
+ vá» chá»— nÃ y, nÃªn hÃ£y lÃ m Ä‘Ãºng ngay tá»« bÃ i lab.
+2.2. DbHelper cá»§a A13
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
+ 
+import androidx.annotation.Nullable;
+ 
+/**
+ * Tiáº¿p ná»‘i DbHelper cá»§a Lab A12.
+ *
+ * KhÃ¡c biá»‡t quan trá»ng cá»§a A13:
+ *   - DB_VERSION tÄƒng tá»« 1 lÃªn 2 vÃ¬ ta thÃªm má»™t cá»™t má»›i (email).
+ *   - onUpgrade KHÃ”NG xÃ³a báº£ng ná»¯a mÃ  dÃ¹ng ALTER TABLE Ä‘á»ƒ giá»¯ nguyÃªn dá»¯ liá»‡u cÅ©.
+ *     ÄÃ¢y má»›i lÃ  cÃ¡ch lÃ m tháº­t: ngÆ°á»i dÃ¹ng cáº­p nháº­t app khÃ´ng Ä‘Æ°á»£c phÃ©p máº¥t dá»¯ liá»‡u.
+ */
+public class DbHelper extends SQLiteOpenHelper {
+ 
+    // TODO: thay 2201234567 báº±ng MSSV cá»§a báº¡n
+    private static final String TAG = "A13_2201234567";
+ 
+    public static final String DB_NAME = "quanlysv.db";
+    public static final int DB_VERSION = 2;   // A12 lÃ  1 â†’ A13 lÃ  2
+ 
+    public static final String TABLE = "sinh_vien";
+    public static final String COL_ID = "id";
+    public static final String COL_MA_SV = "ma_sv";
+    public static final String COL_HO_TEN = "ho_ten";
+    public static final String COL_LOP = "lop";
+    public static final String COL_DIEM = "diem";
+    public static final String COL_EMAIL = "email";   // cá»™t Má»šI cá»§a A13
+ 
+    private static final String SQL_CREATE =
+            "CREATE TABLE " + TABLE + " (" +
+            COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            COL_MA_SV + " TEXT NOT NULL UNIQUE, " +
+            COL_HO_TEN + " TEXT NOT NULL, " +
+            COL_LOP + " TEXT, " +
+            COL_DIEM + " REAL DEFAULT 0, " +
+            COL_EMAIL + " TEXT)";
+ 
+    public DbHelper(@Nullable Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+ 
+    /** Chá»‰ cháº¡y khi mÃ¡y CHÆ¯A cÃ³ tá»‡p .db â€” tá»©c lÃ  ngÆ°á»i cÃ i app láº§n Ä‘áº§u. */
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        Log.d(TAG, "onCreate: táº¡o báº£ng " + TABLE + " (báº£n " + DB_VERSION + ")");
+        db.execSQL(SQL_CREATE);
+        themDuLieuMau(db);
+    }
+ 
+    /**
+     * Cháº¡y khi mÃ¡y ÄÃƒ cÃ³ tá»‡p .db báº£n cÅ© vÃ  DB_VERSION vá»«a tÄƒng.
+     *
+     * Viáº¿t dáº¡ng nhiá»u báº­c thang (khÃ´ng cÃ³ break) Ä‘á»ƒ má»™t mÃ¡y Ä‘ang á»Ÿ báº£n 1
+     * sáº½ cháº¡y láº§n lÆ°á»£t táº¥t cáº£ cÃ¡c bÆ°á»›c nÃ¢ng cáº¥p cho tá»›i báº£n má»›i nháº¥t.
+     */
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        Log.w(TAG, "onUpgrade " + oldVersion + " â†’ " + newVersion);
+        if (oldVersion < 2) {
+            // ALTER TABLE ... ADD COLUMN lÃ  lá»‡nh duy nháº¥t SQLite há»— trá»£ tá»‘t.
+            // Cá»™t thÃªm vÃ o pháº£i cho phÃ©p NULL hoáº·c cÃ³ DEFAULT, vÃ¬ cÃ¡c dÃ²ng cÅ©
+            // khÃ´ng cÃ³ giÃ¡ trá»‹ cho nÃ³.
+            db.execSQL("ALTER TABLE " + TABLE + " ADD COLUMN " + COL_EMAIL + " TEXT");
+        }
+        // if (oldVersion < 3) { ... } â€” cÃ¡c báº£n sau thÃªm vÃ o Ä‘Ã¢y
+    }
+ 
+    /**
+     * PhÃ²ng khi ngÆ°á»i dÃ¹ng CÃ€I Báº¢N CÅ¨ Ä‘Ã¨ lÃªn báº£n má»›i (hiáº¿m, nhÆ°ng Android váº«n gá»i).
+     * KhÃ´ng cÃ³ hÃ m nÃ y, app sáº½ nÃ©m SQLiteException vÃ  crash.
+     */
+    @Override
+    public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        Log.w(TAG, "onDowngrade " + oldVersion + " â†’ " + newVersion + ": táº¡o láº¡i tá»« Ä‘áº§u");
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE);
+        onCreate(db);
+    }
+ 
+    private void themDuLieuMau(SQLiteDatabase db) {
+        db.execSQL("INSERT INTO " + TABLE + " (" + COL_MA_SV + ", " + COL_HO_TEN
+                + ", " + COL_LOP + ", " + COL_DIEM + ", " + COL_EMAIL + ") VALUES "
+                + "('2201234567', 'Nguyá»…n VÄƒn A', 'CNTT K22', 8.5, 'a.nv@vhu.edu.vn'), "
+                + "('2201234568', 'Tráº§n Thá»‹ B', 'CNTT K22', 7.0, 'b.tt@vhu.edu.vn'), "
+                + "('2201234569', 'LÃª VÄƒn C', 'CNTT K23', 9.2, null)");
+    }
+}
+Ba Ä‘iá»ƒm cáº§n hiá»ƒu
+DB_VERSION
+ tÄƒng tá»« 1 lÃªn 2.
+ Android chá»‰ gá»i 
+onUpgrade
+ khi sá»‘ nÃ y 
+lá»›n hÆ¡n
+ sá»‘ Ä‘ang lÆ°u trong tá»‡p 
+.db
+. QuÃªn tÄƒng thÃ¬ 
+onUpgrade
+ khÃ´ng cháº¡y, cá»™t 
+email
+ khÃ´ng Ä‘Æ°á»£c thÃªm, vÃ  má»i truy váº¥n nháº¯c tá»›i nÃ³ sáº½ nÃ©m 
+SQLiteException: no such column
+.
+Viáº¿t 
+if (oldVersion < 2)
+ chá»© khÃ´ng pháº£i 
+if (oldVersion == 2)
+.
+ NgÆ°á»i dÃ¹ng cÃ³ thá»ƒ bá» qua vÃ i báº£n cáº­p nháº­t: mÃ¡y Ä‘ang á»Ÿ báº£n 1 mÃ  app má»›i nháº¥t lÃ  báº£n 4 thÃ¬ pháº£i cháº¡y láº§n lÆ°á»£t cáº£ ba bÆ°á»›c nÃ¢ng cáº¥p. DÃ¹ng 
+==
+ lÃ  bá» sÃ³t.
+CÃ³ 
+onDowngrade
+.
+ Náº¿u ngÆ°á»i dÃ¹ng cÃ i Ä‘Ã¨ má»™t báº£n cÅ© hÆ¡n lÃªn báº£n má»›i, Android gá»i hÃ m nÃ y. KhÃ´ng cÃ i Ä‘áº·t thÃ¬ máº·c Ä‘á»‹nh nÃ³ nÃ©m 
+SQLiteException
+ vÃ  app crash ngay khi má»Ÿ.
+Cá»™t thÃªm vÃ o pháº£i cho phÃ©p NULL hoáº·c cÃ³ DEFAULT
+CÃ¡c dÃ²ng dá»¯ liá»‡u Ä‘Ã£ cÃ³ sáºµn trÃªn mÃ¡y ngÆ°á»i dÃ¹ng 
+khÃ´ng cÃ³ giÃ¡ trá»‹
+ cho cá»™t má»›i.
+Viáº¿t 
+ADD COLUMN email TEXT NOT NULL
+ mÃ  khÃ´ng kÃ¨m 
+DEFAULT
+ thÃ¬ SQLite tá»« chá»‘i vÃ  app crash ngay lÃºc má»Ÿ.
+Muá»‘n cá»™t báº¯t buá»™c cÃ³ giÃ¡ trá»‹ thÃ¬ viáº¿t 
+ADD COLUMN email TEXT NOT NULL DEFAULT ''
+.
+Giá»›i háº¡n cá»§a ALTER TABLE trong SQLite
+SQLite chá»‰ há»— trá»£ tá»‘t hai viá»‡c: 
+ADD COLUMN
+ vÃ  
+RENAME
+. NÃ³ 
+khÃ´ng
+ cho xÃ³a cá»™t hay Ä‘á»•i kiá»ƒu dá»¯ liá»‡u cá»§a cá»™t. Muá»‘n lÃ m nhá»¯ng viá»‡c Ä‘Ã³, cÃ¡ch chuáº©n lÃ : táº¡o báº£ng má»›i vá»›i cáº¥u trÃºc Ä‘Ãºng, 
+INSERT INTO ... SELECT
+ chÃ©p dá»¯ liá»‡u sang, 
+DROP
+ báº£ng cÅ©, rá»“i 
+ALTER TABLE ... RENAME
+ báº£ng má»›i vá» tÃªn cÅ© â€” táº¥t cáº£ trong má»™t giao dá»‹ch. BÃ i lab nÃ y khÃ´ng yÃªu cáº§u, nhÆ°ng báº¡n nÃªn biáº¿t lÃ  cÃ³ cÃ¡ch.
+2.3. Thá»­ nghiá»‡m báº¯t buá»™c
+LÃ m Ä‘Ãºng thá»© tá»± sau Ä‘á»ƒ tá»± chá»©ng minh 
+onUpgrade
+ cá»§a báº¡n hoáº¡t Ä‘á»™ng:
+Gá»¡ háº³n app khá»i mÃ¡y (Ä‘á»ƒ xÃ³a tá»‡p 
+.db
+ cÅ©).
+Táº¡m sá»­a 
+DB_VERSION
+ vá» 
+1
+ vÃ  bá» cá»™t 
+email
+ khá»i 
+SQL_CREATE
+. Cháº¡y app, thÃªm hai sinh viÃªn 
+do báº¡n tá»± nháº­p
+.
+Má»Ÿ Database Inspector, chá»¥p mÃ n hÃ¬nh báº£ng 
+sinh_vien
+ â€” Ä‘Ã¢y lÃ  
+áº£nh "trÆ°á»›c"
+ cho bÃ¡o cÃ¡o.
+KhÃ´i phá»¥c 
+DB_VERSION
+ vá» 
+2
+ vÃ  tráº£ láº¡i cá»™t 
+email
+ trong 
+SQL_CREATE
+. Cháº¡y láº¡i app (KHÃ”NG gá»¡ app).
+Má»Ÿ Database Inspector láº¡i. Hai sinh viÃªn báº¡n nháº­p á»Ÿ bÆ°á»›c 2 
+pháº£i cÃ²n nguyÃªn
+, vÃ  báº£ng 
+pháº£i cÃ³ thÃªm cá»™t 
+email
+ vá»›i giÃ¡ trá»‹ null. Chá»¥p mÃ n hÃ¬nh â€” Ä‘Ã¢y lÃ  
+áº£nh "sau"
+.
+Náº¿u dá»¯ liá»‡u biáº¿n máº¥t á»Ÿ bÆ°á»›c 5
+Báº¡n Ä‘Ã£ gá»¡ app á»Ÿ bÆ°á»›c 4 â€” 
+onCreate
+ cháº¡y thay vÃ¬ 
+onUpgrade
+. LÃ m láº¡i tá»« bÆ°á»›c 2.
+Hoáº·c 
+onUpgrade
+ cá»§a báº¡n váº«n cÃ²n dÃ²ng 
+DROP TABLE
+. Kiá»ƒm tra láº¡i.
+Pháº§n 3. SinhVien â€” lá»›p mÃ´ hÃ¬nh (â‰ˆ 5 phÃºt)
+Lá»›p mÃ´ hÃ¬nh cá»§a A13 thÃªm trÆ°á»ng 
+email
+ vÃ  cÃ i 
+Serializable
+ Ä‘á»ƒ truyá»n cáº£ Ä‘á»‘i tÆ°á»£ng sang mÃ n hÃ¬nh Form.
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import java.io.Serializable;
+ 
+/**
+ * Má»™t dÃ²ng trong báº£ng sinh_vien.
+ *
+ * CÃ i Serializable Ä‘á»ƒ truyá»n cáº£ Ä‘á»‘i tÆ°á»£ng qua Intent sang mÃ n hÃ¬nh Sá»­a.
+ * (Lab A5 Ä‘Ã£ há»c Parcelable â€” Serializable viáº¿t nhanh hÆ¡n, phÃ¹ há»£p
+ * vá»›i Ä‘á»‘i tÆ°á»£ng nhá» nhÆ° tháº¿ nÃ y.)
+ */
+public class SinhVien implements Serializable {
+ 
+    private long id;              // -1 nghÄ©a lÃ  "chÆ°a cÃ³ trong CSDL"
+    private String maSv;
+    private String hoTen;
+    private String lop;
+    private double diem;
+    private String email;         // cÃ³ thá»ƒ null
+ 
+    public SinhVien(long id, String maSv, String hoTen, String lop, double diem, String email) {
+        this.id = id;
+        this.maSv = maSv;
+        this.hoTen = hoTen;
+        this.lop = lop;
+        this.diem = diem;
+        this.email = email;
+    }
+ 
+    /** DÃ¹ng khi táº¡o má»›i: chÆ°a cÃ³ id vÃ¬ SQLite sáº½ cáº¥p. */
+    public SinhVien(String maSv, String hoTen, String lop, double diem, String email) {
+        this(-1, maSv, hoTen, lop, diem, email);
+    }
+ 
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+ 
+    public String getMaSv() { return maSv; }
+    public void setMaSv(String maSv) { this.maSv = maSv; }
+ 
+    public String getHoTen() { return hoTen; }
+    public void setHoTen(String hoTen) { this.hoTen = hoTen; }
+ 
+    public String getLop() { return lop; }
+    public void setLop(String lop) { this.lop = lop; }
+ 
+    public double getDiem() { return diem; }
+    public void setDiem(double diem) { this.diem = diem; }
+ 
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+ 
+    /** true khi Ä‘á»‘i tÆ°á»£ng chÆ°a tá»«ng Ä‘Æ°á»£c lÆ°u xuá»‘ng CSDL. */
+    public boolean laMoi() { return id <= 0; }
+ 
+    /** 8.5 â†’ "8.5" , 8.0 â†’ "8.0" ; luÃ´n má»™t chá»¯ sá»‘ tháº­p phÃ¢n cho Ä‘á»u cá»™t. */
+    public String diemHienThi() {
+        return String.format(java.util.Locale.US, "%.1f", diem);
+    }
+}
+Serializable hay Parcelable?
+Parcelable
+ (há»c á»Ÿ A5) nhanh hÆ¡n nhÆ°ng pháº£i viáº¿t nhiá»u mÃ£ hÆ¡n.
+Serializable
+ chá»‰ cáº§n thÃªm má»™t tá»« khÃ³a, Ä‘á»§ dÃ¹ng cho Ä‘á»‘i tÆ°á»£ng nhá» nhÆ° tháº¿ nÃ y.
+Vá»›i danh sÃ¡ch hÃ ng nghÃ¬n pháº§n tá»­ thÃ¬ dÃ¹ng 
+Parcelable
+, hoáº·c tá»‘t hÆ¡n lÃ  chá»‰ truyá»n 
+id
+ rá»“i Ä‘á»c láº¡i tá»« cÆ¡ sá»Ÿ dá»¯ liá»‡u.
+Pháº§n 4. SinhVienDao â€” Ä‘á»§ bá»‘n tÃ¡c vá»¥ (â‰ˆ 45 phÃºt)
+ÄÃ¢y lÃ  pháº§n dÃ i nháº¥t vÃ  quan trá»ng nháº¥t cá»§a bÃ i. Lá»›p DAO lÃ  
+nÆ¡i duy nháº¥t
+ trong á»©ng dá»¥ng cÃ³ cÃ¢u lá»‡nh SQL. Activity chá»‰ gá»i 
+themMoi()
+, 
+capNhat()
+, 
+xoa()
+ â€” khÃ´ng bao giá» tá»± viáº¿t SQL.
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.text.TextUtils;
+ 
+import java.util.ArrayList;
+import java.util.List;
+ 
+/**
+ * DAO Ä‘áº§y Ä‘á»§ bá»‘n tÃ¡c vá»¥ CRUD + tÃ¬m kiáº¿m + sáº¯p xáº¿p.
+ *
+ * Quy táº¯c xuyÃªn suá»‘t lá»›p nÃ y:
+ *   - KhÃ´ng bao giá» ná»‘i giÃ¡ trá»‹ do ngÆ°á»i dÃ¹ng gÃµ vÃ o cÃ¢u SQL báº±ng dáº¥u +.
+ *     GiÃ¡ trá»‹ luÃ´n Ä‘i qua ContentValues hoáº·c qua dáº¥u ? (selectionArgs).
+ *   - TÃªn cá»™t dÃ¹ng Ä‘á»ƒ ORDER BY thÃ¬ KHÃ”NG thá»ƒ Ä‘áº·t vÃ o dáº¥u ?, nÃªn pháº£i
+ *     lá»c qua danh sÃ¡ch tráº¯ng (xem hÃ m cotSapXep).
+ */
+public class SinhVienDao {
+ 
+    /** CÃ¡c kiá»ƒu sáº¯p xáº¿p mÃ  mÃ n hÃ¬nh cho phÃ©p chá»n. */
+    public static final int SX_HO_TEN = 0;
+    public static final int SX_DIEM_GIAM = 1;
+    public static final int SX_MA_SV = 2;
+ 
+    private final DbHelper helper;
+ 
+    public SinhVienDao(Context context) {
+        this.helper = new DbHelper(context.getApplicationContext());
+    }
+ 
+    // ---------------------------------------------------------------- CREATE
+ 
+    /**
+     * ThÃªm má»™t sinh viÃªn.
+     * @return id SQLite vá»«a cáº¥p, hoáº·c -1 náº¿u vi pháº¡m rÃ ng buá»™c (trÃ¹ng ma_sv).
+     */
+    public long themMoi(SinhVien sv) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        long id = db.insert(DbHelper.TABLE, null, toContentValues(sv));
+        if (id != -1) sv.setId(id);
+        return id;
+    }
+ 
+    // ------------------------------------------------------------------ READ
+ 
+    /**
+     * Danh sÃ¡ch cÃ³ lá»c theo tá»« khÃ³a vÃ  sáº¯p xáº¿p.
+     *
+     * @param tuKhoa  null hoáº·c rá»—ng = láº¥y háº¿t; náº¿u cÃ³ thÃ¬ tÃ¬m trong há» tÃªn, mÃ£ SV vÃ  lá»›p
+     * @param kieuSapXep má»™t trong cÃ¡c háº±ng SX_*
+     */
+    public List<SinhVien> danhSach(String tuKhoa, int kieuSapXep) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+ 
+        String dieuKien = null;
+        String[] thamSo = null;
+ 
+        if (!TextUtils.isEmpty(tuKhoa)) {
+            // LIKE '%abc%' â€” dáº¥u % lÃ  kÃ½ tá»± Ä‘áº¡i diá»‡n cá»§a SQL.
+            // Chuá»—i '%' + tuKhoa + '%' náº±m trong THAM Sá», khÃ´ng náº±m trong cÃ¢u lá»‡nh,
+            // nÃªn ngÆ°á»i dÃ¹ng gÃµ dáº¥u nhÃ¡y Ä‘Æ¡n cÅ©ng khÃ´ng phÃ¡ Ä‘Æ°á»£c cÃ¢u SQL.
+            dieuKien = DbHelper.COL_HO_TEN + " LIKE ? OR "
+                     + DbHelper.COL_MA_SV + " LIKE ? OR "
+                     + DbHelper.COL_LOP + " LIKE ?";
+            String mau = "%" + tuKhoa.trim() + "%";
+            thamSo = new String[]{mau, mau, mau};
+        }
+ 
+        Cursor c = db.query(DbHelper.TABLE, null, dieuKien, thamSo,
+                null, null, cotSapXep(kieuSapXep));
+        try {
+            return docTatCa(c);
+        } finally {
+            c.close();
+        }
+    }
+ 
+    /** Láº¥y Ä‘Ãºng má»™t sinh viÃªn theo id; tráº£ vá» null náº¿u khÃ´ng cÃ³. */
+    public SinhVien layTheoId(long id) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.query(DbHelper.TABLE, null,
+                DbHelper.COL_ID + " = ?", new String[]{String.valueOf(id)},
+                null, null, null);
+        try {
+            List<SinhVien> ds = docTatCa(c);
+            return ds.isEmpty() ? null : ds.get(0);
+        } finally {
+            c.close();
+        }
+    }
+ 
+    /** true náº¿u mÃ£ sinh viÃªn Ä‘Ã£ tá»“n táº¡i á»Ÿ má»™t dÃ²ng KHÃC dÃ²ng Ä‘ang sá»­a. */
+    public boolean trungMaSv(String maSv, long idDangSua) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.query(DbHelper.TABLE, new String[]{DbHelper.COL_ID},
+                DbHelper.COL_MA_SV + " = ? AND " + DbHelper.COL_ID + " <> ?",
+                new String[]{maSv, String.valueOf(idDangSua)},
+                null, null, null);
+        try {
+            return c.getCount() > 0;
+        } finally {
+            c.close();
+        }
+    }
+ 
+    public int dem() {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + DbHelper.TABLE, null);
+        try {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        } finally {
+            c.close();
+        }
+    }
+ 
+    public double diemTrungBinh() {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT AVG(" + DbHelper.COL_DIEM + ") FROM " + DbHelper.TABLE, null);
+        try {
+            return c.moveToFirst() ? c.getDouble(0) : 0;
+        } finally {
+            c.close();
+        }
+    }
+ 
+    // ---------------------------------------------------------------- UPDATE
+ 
+    /**
+     * Cáº­p nháº­t theo id.
+     * @return sá»‘ dÃ²ng bá»‹ áº£nh hÆ°á»Ÿng. 0 nghÄ©a lÃ  KHÃ”NG cÃ³ dÃ²ng nÃ o khá»›p id â€”
+     *         thÆ°á»ng lÃ  dáº¥u hiá»‡u báº¡n quÃªn gÃ¡n id cho Ä‘á»‘i tÆ°á»£ng.
+     */
+    public int capNhat(SinhVien sv) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        return db.update(DbHelper.TABLE, toContentValues(sv),
+                DbHelper.COL_ID + " = ?", new String[]{String.valueOf(sv.getId())});
+    }
+ 
+    // ---------------------------------------------------------------- DELETE
+ 
+    /** @return sá»‘ dÃ²ng Ä‘Ã£ xÃ³a (0 hoáº·c 1). */
+    public int xoa(long id) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        return db.delete(DbHelper.TABLE, DbHelper.COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+ 
+    /**
+     * XÃ³a nhiá»u dÃ²ng trong Má»˜T giao dá»‹ch.
+     *
+     * KhÃ´ng cÃ³ giao dá»‹ch, 50 láº§n delete lÃ  50 láº§n ghi xuá»‘ng á»• Ä‘Ä©a â€” cháº­m tháº¥y rÃµ.
+     * CÃ³ giao dá»‹ch, SQLite ghi má»™t láº§n duy nháº¥t á»Ÿ setTransactionSuccessful + endTransaction.
+     * Náº¿u giá»¯a chá»«ng cÃ³ lá»—i, toÃ n bá»™ bá»‹ há»§y â€” khÃ´ng cÃ³ chuyá»‡n xÃ³a Ä‘Æ°á»£c ná»­a chá»«ng.
+     */
+    public int xoaNhieu(List<Long> dsId) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        int tong = 0;
+        db.beginTransaction();
+        try {
+            for (Long id : dsId) {
+                tong += db.delete(DbHelper.TABLE, DbHelper.COL_ID + " = ?",
+                        new String[]{String.valueOf(id)});
+            }
+            db.setTransactionSuccessful();   // KHÃ”NG gá»i dÃ²ng nÃ y = há»§y toÃ n bá»™
+        } finally {
+            db.endTransaction();
+        }
+        return tong;
+    }
+ 
+    public void dong() {
+        helper.close();
+    }
+ 
+    // ------------------------------------------------------------- ná»™i bá»™ ---
+ 
+    private ContentValues toContentValues(SinhVien sv) {
+        ContentValues v = new ContentValues();
+        v.put(DbHelper.COL_MA_SV, sv.getMaSv());
+        v.put(DbHelper.COL_HO_TEN, sv.getHoTen());
+        v.put(DbHelper.COL_LOP, sv.getLop());
+        v.put(DbHelper.COL_DIEM, sv.getDiem());
+        v.put(DbHelper.COL_EMAIL, sv.getEmail());   // null cÅ©ng há»£p lá»‡
+        return v;
+    }
+ 
+    /**
+     * Danh sÃ¡ch tráº¯ng cho ORDER BY.
+     *
+     * Dáº¥u ? cá»§a SQLite chá»‰ thay Ä‘Æ°á»£c GIÃ TRá»Š, khÃ´ng thay Ä‘Æ°á»£c TÃŠN Cá»˜T.
+     * VÃ¬ váº­y tÃªn cá»™t pháº£i do chÃ­nh ta quyáº¿t Ä‘á»‹nh, khÃ´ng bao giá» láº¥y
+     * tháº³ng chuá»—i ngÆ°á»i dÃ¹ng gÃµ vÃ o â€” náº¿u khÃ´ng lÃ  má»Ÿ cá»­a cho SQL injection.
+     */
+    private String cotSapXep(int kieu) {
+        switch (kieu) {
+            case SX_DIEM_GIAM: return DbHelper.COL_DIEM + " DESC";
+            case SX_MA_SV:     return DbHelper.COL_MA_SV + " ASC";
+            case SX_HO_TEN:
+            default:           return DbHelper.COL_HO_TEN + " COLLATE NOCASE ASC";
+        }
+    }
+ 
+    private List<SinhVien> docTatCa(Cursor c) {
+        List<SinhVien> ds = new ArrayList<>();
+        int iId = c.getColumnIndexOrThrow(DbHelper.COL_ID);
+        int iMa = c.getColumnIndexOrThrow(DbHelper.COL_MA_SV);
+        int iTen = c.getColumnIndexOrThrow(DbHelper.COL_HO_TEN);
+        int iLop = c.getColumnIndexOrThrow(DbHelper.COL_LOP);
+        int iDiem = c.getColumnIndexOrThrow(DbHelper.COL_DIEM);
+        int iMail = c.getColumnIndexOrThrow(DbHelper.COL_EMAIL);
+        while (c.moveToNext()) {
+            ds.add(new SinhVien(
+                    c.getLong(iId),
+                    c.getString(iMa),
+                    c.getString(iTen),
+                    c.getString(iLop),
+                    c.getDouble(iDiem),
+                    c.isNull(iMail) ? null : c.getString(iMail)));
+        }
+        return ds;
+    }
+}
+4.1. capNhat â€” ba cÃ¡i báº«y
+Báº«y
+Háº­u quáº£
+CÃ¡ch trÃ¡nh
+QuÃªn má»‡nh Ä‘á» 
+WHERE
+db.update(TABLE, values, null, null)
+ há»£p lá»‡ vá» cÃº phÃ¡p vÃ  
+sá»­a toÃ n bá»™ báº£ng
+ thÃ nh má»™t giÃ¡ trá»‹
+LuÃ´n truyá»n cáº£ 
+where
+ láº«n 
+whereArgs
+Ná»‘i 
+id
+ vÃ o cÃ¢u SQL báº±ng dáº¥u 
++
+Vá»›i sá»‘ thÃ¬ may máº¯n khÃ´ng cháº¿t, nhÆ°ng thÃ³i quen Ä‘Ã³ mang sang má»‡nh Ä‘á» tÃ¬m kiáº¿m theo tÃªn lÃ  má»Ÿ cá»­a cho SQL injection
+LuÃ´n dÃ¹ng dáº¥u 
+?
+ vÃ  máº£ng tham sá»‘
+KhÃ´ng Ä‘á»c giÃ¡ trá»‹ tráº£ vá»
+App im láº·ng khÃ´ng lÃ m gÃ¬, ngÆ°á»i dÃ¹ng tÆ°á»Ÿng Ä‘Ã£ lÆ°u
+if (soDong == 0)
+ thÃ¬ bÃ¡o cho ngÆ°á»i dÃ¹ng biáº¿t
+4.2. xoaNhieu vÃ  giao dá»‹ch
+Giao dá»‹ch (transaction) lÃ  cÃ¡ch nÃ³i vá»›i SQLite: "nhá»¯ng lá»‡nh sau Ä‘Ã¢y lÃ  
+má»™t viá»‡c duy nháº¥t
+, hoáº·c lÃ m háº¿t, hoáº·c khÃ´ng lÃ m gÃ¬".
+Nhanh hÆ¡n.
+ KhÃ´ng cÃ³ giao dá»‹ch, 50 lá»‡nh 
+delete
+ lÃ  50 láº§n ghi xuá»‘ng bá»™ nhá»›. CÃ³ giao dá»‹ch, SQLite chá»‰ ghi má»™t láº§n á»Ÿ 
+endTransaction
+. ChÃªnh lá»‡ch thÆ°á»ng lÃ  vÃ i chá»¥c láº§n.
+An toÃ n hÆ¡n.
+ Náº¿u cÃ³ lá»—i á»Ÿ lá»‡nh thá»© 30, khÃ´ng cÃ³ chuyá»‡n báº£ng bá»‹ xÃ³a Ä‘Æ°á»£c má»™t ná»­a.
+Cáº¥u trÃºc ba dÃ²ng 
+báº¯t buá»™c
+ pháº£i Ä‘Ãºng:
+db.beginTransaction();
+try {
+    // ... nhiá»u lá»‡nh ...
+    db.setTransactionSuccessful();   // Äáº¶T á»ž CUá»I khá»‘i try
+} finally {
+    db.endTransaction();             // trong finally, Ä‘á»ƒ LUÃ”N cháº¡y
+}
+QuÃªn setTransactionSuccessful() lÃ  máº¥t sáº¡ch
+endTransaction
+ nhÃ¬n vÃ o cá» "thÃ nh cÃ´ng". KhÃ´ng cÃ³ cá» thÃ¬ nÃ³ 
+há»§y toÃ n bá»™
+ má»i thay Ä‘á»•i trong giao dá»‹ch.
+Lá»—i nÃ y khÃ´ng nÃ©m ngoáº¡i lá»‡, khÃ´ng in gÃ¬ ra Logcat. Chá»‰ lÃ  dá»¯ liá»‡u khÃ´ng Ä‘á»•i. Ráº¥t khÃ³ tÃ¬m náº¿u khÃ´ng biáº¿t trÆ°á»›c.
+endTransaction
+ pháº£i náº±m trong 
+finally
+, náº¿u khÃ´ng thÃ¬ khi cÃ³ ngoáº¡i lá»‡, giao dá»‹ch bá»‹ treo vÃ  má»i truy váº¥n sau Ä‘Ã³ Ä‘á»u chá» mÃ£i.
+4.3. TÃ¬m kiáº¿m vá»›i LIKE
+LIKE '%abc%'
+ tÃ¬m má»i chuá»—i cÃ³ chá»©a 
+abc
+. Dáº¥u 
+%
+ lÃ  kÃ½ tá»± Ä‘áº¡i diá»‡n cá»§a SQL, nghÄ©a lÃ  "khÃ´ng hoáº·c nhiá»u kÃ½ tá»± báº¥t ká»³".
+// ÄÃšNG â€” dáº¥u % náº±m trong THAM Sá»
+String dieuKien = COL_HO_TEN + " LIKE ? OR " + COL_MA_SV + " LIKE ?";
+String mau = "%" + tuKhoa.trim() + "%";
+Cursor c = db.query(TABLE, null, dieuKien, new String[]{mau, mau}, null, null, orderBy);
+ 
+// SAI â€” cÃ¢u SQL Ä‘á»•i theo chuá»—i ngÆ°á»i dÃ¹ng gÃµ
+String dieuKien = COL_HO_TEN + " LIKE '%" + tuKhoa + "%'";   // Äá»ªNG VIáº¾T THáº¾ NÃ€Y
+Khi dÃ¹ng dáº¥u 
+?
+, SQLite 
+biÃªn dá»‹ch cÃ¢u lá»‡nh trÆ°á»›c
+, rá»“i má»›i nhÃ©t giÃ¡ trá»‹ vÃ o. GiÃ¡ trá»‹ khÃ´ng bao giá» Ä‘Æ°á»£c coi lÃ  mÃ£ lá»‡nh. Khi ná»‘i chuá»—i, cÃ¢u lá»‡nh vÃ  dá»¯ liá»‡u trá»™n lÃ m má»™t, vÃ  mÃ¡y khÃ´ng cÃ²n phÃ¢n biá»‡t Ä‘Æ°á»£c Ä‘Ã¢u lÃ  lá»‡nh Ä‘Ã¢u lÃ  dá»¯ liá»‡u.
+Tá»± kiá»ƒm tra chá»‘ng SQL injection trong 5 giÃ¢y
+GÃµ 
+má»™t dáº¥u nhÃ¡y Ä‘Æ¡n
+ vÃ o Ã´ tÃ¬m kiáº¿m.
+PhiÃªn báº£n Ä‘Ãºng: tráº£ vá» danh sÃ¡ch rá»—ng, hoÃ n toÃ n bÃ¬nh thÆ°á»ng.
+PhiÃªn báº£n sai: app crash vá»›i 
+SQLiteException: unrecognized token
+.
+4.4. ORDER BY vÃ  danh sÃ¡ch tráº¯ng
+Dáº¥u 
+?
+ cá»§a SQLite chá»‰ thay Ä‘Æ°á»£c 
+giÃ¡ trá»‹
+, khÃ´ng thay Ä‘Æ°á»£c 
+tÃªn cá»™t
+ hay 
+tÃªn báº£ng
+. VÃ¬ váº­y 
+ORDER BY ?
+ khÃ´ng hoáº¡t Ä‘á»™ng, vÃ  chuá»—i sáº¯p xáº¿p buá»™c pháº£i do chÃ­nh báº¡n viáº¿t:
+private String cotSapXep(int kieu) {
+    switch (kieu) {
+        case SX_DIEM_GIAM: return DbHelper.COL_DIEM + " DESC";
+        case SX_MA_SV:     return DbHelper.COL_MA_SV + " ASC";
+        case SX_HO_TEN:
+        default:           return DbHelper.COL_HO_TEN + " COLLATE NOCASE ASC";
+    }
+}
+MÃ n hÃ¬nh truyá»n vÃ o má»™t 
+sá»‘ nguyÃªn
+ (0, 1, 2), khÃ´ng truyá»n tÃªn cá»™t. DÃ¹ ngÆ°á»i dÃ¹ng cÃ³ lÃ m gÃ¬ Ä‘i ná»¯a, chuá»—i 
+ORDER BY
+ cÅ©ng chá»‰ cÃ³ thá»ƒ lÃ  má»™t trong ba chuá»—i báº¡n viáº¿t sáºµn. ÄÃ³ gá»i lÃ  
+danh sÃ¡ch tráº¯ng
+ (whitelist) vÃ  lÃ  cÃ¡ch duy nháº¥t an toÃ n khi pháº£i ghÃ©p tÃªn cá»™t vÃ o cÃ¢u SQL.
+COLLATE NOCASE
+ lÃ m phÃ©p so sÃ¡nh khÃ´ng phÃ¢n biá»‡t hoa thÆ°á»ng. LÆ°u Ã½ vá»›i tiáº¿ng Viá»‡t: SQLite váº«n sáº¯p theo mÃ£ kÃ½ tá»± Unicode, nÃªn "Ä‚" khÃ´ng Ä‘á»©ng ngay sau "A". ÄÃ¢y lÃ  giá»›i háº¡n Ä‘Ã£ biáº¿t, cháº¥p nháº­n Ä‘Æ°á»£c á»Ÿ bÃ i lab.
+Pháº§n 5. Giao diá»‡n (â‰ˆ 20 phÃºt)
+5.1. res/values/strings.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TODO: thay 2201234567 báº±ng MSSV cá»§a báº¡n -->
+    <string name="app_name">A13 Quáº£n lÃ½ SV â€“ 2201234567</string>
+ 
+    <!-- Danh sÃ¡ch -->
+    <string name="dang_tai">Äang táº£iâ€¦</string>
+    <string name="chua_co_du_lieu">ChÆ°a cÃ³ sinh viÃªn nÃ o.\nBáº¥m nÃºt + Ä‘á»ƒ thÃªm.</string>
+    <string name="khong_tim_thay">KhÃ´ng tÃ¬m tháº¥y sinh viÃªn nÃ o khá»›p tá»« khÃ³a.</string>
+    <string name="tong_so">Tá»•ng sá»‘</string>
+    <string name="diem_tb">Äiá»ƒm TB</string>
+ 
+    <!-- Menu -->
+    <string name="tim_kiem">TÃ¬m kiáº¿m</string>
+    <string name="goi_y_tim">TÃ¬m theo tÃªn, mÃ£ SV hoáº·c lá»›pâ€¦</string>
+    <string name="sap_xep">Sáº¯p xáº¿p</string>
+    <string name="sx_theo_ten">Theo há» tÃªn (Aâ†’Z)</string>
+    <string name="sx_theo_diem">Theo Ä‘iá»ƒm (caoâ†’tháº¥p)</string>
+    <string name="sx_theo_ma">Theo mÃ£ sinh viÃªn</string>
+    <string name="xoa_het">XÃ³a toÃ n bá»™ danh sÃ¡ch</string>
+ 
+    <!-- Há»™p thoáº¡i -->
+    <string name="hoi_xoa_tieu_de">XÃ³a sinh viÃªn?</string>
+    <string name="hoi_xoa_noi_dung">XÃ³a \"%1$s\" khá»i cÆ¡ sá»Ÿ dá»¯ liá»‡u?</string>
+    <string name="hoi_xoa_het_tieu_de">XÃ³a toÃ n bá»™?</string>
+    <string name="hoi_xoa_het_noi_dung">Thao tÃ¡c nÃ y xÃ³a %1$d sinh viÃªn vÃ  khÃ´ng cÃ³ nÃºt hoÃ n tÃ¡c.</string>
+    <string name="huy">Há»§y</string>
+    <string name="xoa">XÃ³a</string>
+    <string name="xoa_het_nut">XÃ³a háº¿t</string>
+ 
+    <!-- ThÃ´ng bÃ¡o -->
+    <string name="da_luu">ÄÃ£ lÆ°u</string>
+    <string name="da_xoa">ÄÃ£ xÃ³a %1$s</string>
+    <string name="da_xoa_n">ÄÃ£ xÃ³a %1$d dÃ²ng</string>
+    <string name="hoan_tac">HoÃ n tÃ¡c</string>
+    <string name="khong_co_gi_de_xoa">Danh sÃ¡ch Ä‘ang trá»‘ng</string>
+ 
+    <!-- MÃ n hÃ¬nh nháº­p -->
+    <string name="tieu_de_them">ThÃªm sinh viÃªn</string>
+    <string name="tieu_de_sua">Sá»­a thÃ´ng tin</string>
+    <string name="nut_them">ThÃªm</string>
+    <string name="nut_cap_nhat">Cáº­p nháº­t</string>
+    <string name="nhan_ma_sv">MÃ£ sinh viÃªn *</string>
+    <string name="nhan_ho_ten">Há» vÃ  tÃªn *</string>
+    <string name="nhan_lop">Lá»›p</string>
+    <string name="nhan_diem">Äiá»ƒm trung bÃ¬nh (0â€“10)</string>
+    <string name="nhan_email">Email</string>
+    <string name="hint_ma_sv">2201234567</string>
+    <string name="hint_ho_ten">Nguyá»…n VÄƒn A</string>
+    <string name="hint_lop">CNTT K22</string>
+    <string name="hint_diem">8.5</string>
+    <string name="hint_email">a.nv@vhu.edu.vn</string>
+ 
+    <!-- Lá»—i -->
+    <string name="loi_ma_trong">ChÆ°a nháº­p mÃ£ sinh viÃªn</string>
+    <string name="loi_ten_trong">ChÆ°a nháº­p há» tÃªn</string>
+    <string name="loi_diem_khong_phai_so">Äiá»ƒm pháº£i lÃ  sá»‘, vÃ­ dá»¥ 8.5</string>
+    <string name="loi_diem_ngoai_khoang">Äiá»ƒm pháº£i náº±m trong khoáº£ng 0â€“10</string>
+    <string name="loi_email">Email pháº£i cÃ³ kÃ½ tá»± @</string>
+    <string name="loi_ma_trung">MÃ£ sinh viÃªn nÃ y Ä‘Ã£ tá»“n táº¡i</string>
+    <string name="loi_khong_con">Báº£n ghi khÃ´ng cÃ²n trong cÆ¡ sá»Ÿ dá»¯ liá»‡u</string>
+</resources>
+5.2. res/layout/item_sinh_vien.xml
+ThÃªm má»™t 
+TextView
+ cho email, máº·c Ä‘á»‹nh 
+visibility="gone"
+ vÃ¬ email cÃ³ thá»ƒ null.
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="16dp"
+    android:paddingTop="12dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="12dp">
+ 
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+ 
+        <TextView
+            android:id="@+id/tvHoTen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1F2933"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+ 
+        <TextView
+            android:id="@+id/tvMaLop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <TextView
+            android:id="@+id/tvEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#1C5D99"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+ 
+    <TextView
+        android:id="@+id/tvDiem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="52dp"
+        android:gravity="end"
+        android:textColor="#157A45"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+ 
+</LinearLayout>
+5.3. res/layout/activity_main.xml
+DÃ¹ng 
+CoordinatorLayout
+ Ä‘á»ƒ 
+FloatingActionButton
+ tá»± trÃ¡nh 
+Snackbar
+ khi nÃ³ hiá»‡n lÃªn.
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+ 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+ 
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#0F2A3F"
+            app:title="@string/app_name"
+            app:titleTextColor="#FFFFFF" />
+ 
+        <TextView
+            android:id="@+id/tvThongKe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#E7F5EC"
+            android:paddingLeft="16dp"
+            android:paddingTop="10dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="10dp"
+            android:text="@string/dang_tai"
+            android:textColor="#157A45"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+ 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+ 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSinhVien"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="88dp" />
+ 
+            <TextView
+                android:id="@+id/tvTrong"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:padding="24dp"
+                android:text="@string/chua_co_du_lieu"
+                android:textColor="#5B6770"
+                android:textSize="16sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+ 
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabThem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:contentDescription="@string/nut_them"
+        android:src="@android:drawable/ic_input_add" />
+ 
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+5.4. res/layout/activity_form.xml
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+ 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+ 
+        <TextView
+            android:id="@+id/tvTieuDe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp"
+            android:text="@string/tieu_de_them"
+            android:textColor="#0F2A3F"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+ 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nhan_ma_sv"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <EditText
+            android:id="@+id/edtMaSv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_ma_sv"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="12" />
+ 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/nhan_ho_ten"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <EditText
+            android:id="@+id/edtHoTen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_ho_ten"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords" />
+ 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/nhan_lop"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <EditText
+            android:id="@+id/edtLop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_lop"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters" />
+ 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/nhan_diem"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <EditText
+            android:id="@+id/edtDiem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_diem"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal" />
+ 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/nhan_email"
+            android:textColor="#5B6770"
+            android:textSize="13sp" />
+ 
+        <EditText
+            android:id="@+id/edtEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_email"
+            android:importantForAutofill="no"
+            android:inputType="textEmailAddress" />
+ 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+ 
+            <Button
+                android:id="@+id/btnHuy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/huy" />
+ 
+            <Button
+                android:id="@+id/btnLuu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/nut_them" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
+5.5. res/menu/menu_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+ 
+    <!-- SearchView náº±m ngay trÃªn thanh cÃ´ng cá»¥.
+         actionViewClass pháº£i dÃ¹ng lá»›p cá»§a androidx, trÃ¹ng vá»›i lá»›p
+         ta Ã©p kiá»ƒu trong onCreateOptionsMenu. -->
+    <item
+        android:id="@+id/action_tim"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/tim_kiem"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+ 
+    <item
+        android:id="@+id/action_sap_xep"
+        android:title="@string/sap_xep"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/action_sx_ten"
+                android:title="@string/sx_theo_ten" />
+            <item
+                android:id="@+id/action_sx_diem"
+                android:title="@string/sx_theo_diem" />
+            <item
+                android:id="@+id/action_sx_ma"
+                android:title="@string/sx_theo_ma" />
+        </menu>
+    </item>
+ 
+    <item
+        android:id="@+id/action_xoa_het"
+        android:title="@string/xoa_het"
+        app:showAsAction="never" />
+ 
+</menu>
+actionViewClass pháº£i lÃ  lá»›p cá»§a androidx
+Viáº¿t 
+app:actionViewClass="androidx.appcompat.widget.SearchView"
+, 
+khÃ´ng
+ pháº£i 
+android.widget.SearchView
+.
+Sai chá»— nÃ y thÃ¬ 
+(SearchView) mTim.getActionView()
+ nÃ©m 
+ClassCastException
+ lÃºc cháº¡y.
+Tiá»n tá»‘ pháº£i lÃ  
+app:
+ (namespace 
+res-auto
+), khÃ´ng pháº£i 
+android:
+.
+Pháº§n 6. SinhVienAdapter (â‰ˆ 10 phÃºt)
+Adapter giá»¯ nguyÃªn máº«u cá»§a A10/A12, chá»‰ thÃªm hai sá»± kiá»‡n: báº¥m (Ä‘á»ƒ sá»­a) vÃ  báº¥m giá»¯ (Ä‘á»ƒ xÃ³a). Adapter 
+khÃ´ng
+ tá»± má»Ÿ mÃ n hÃ¬nh hay hiá»‡n há»™p thoáº¡i â€” nÃ³ chá»‰ bÃ¡o ra ngoÃ i qua interface, Ä‘á»ƒ Activity quyáº¿t Ä‘á»‹nh.
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+ 
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+ 
+import java.util.List;
+ 
+/**
+ * Adapter RecyclerView â€” giá»¯ nguyÃªn máº«u cá»§a A10/A12, chá»‰ thÃªm hai sá»± kiá»‡n:
+ * báº¥m (sá»­a) vÃ  báº¥m giá»¯ (xÃ³a). Adapter KHÃ”NG tá»± má»Ÿ mÃ n hÃ¬nh hay hiá»‡n há»™p thoáº¡i;
+ * nÃ³ chá»‰ bÃ¡o ra ngoÃ i qua interface, Ä‘á»ƒ Activity quyáº¿t Ä‘á»‹nh.
+ */
+public class SinhVienAdapter extends RecyclerView.Adapter<SinhVienAdapter.SvViewHolder> {
+ 
+    public interface OnSuKien {
+        void onBam(SinhVien sv);
+        void onBamGiu(SinhVien sv);
+    }
+ 
+    static class SvViewHolder extends RecyclerView.ViewHolder {
+        final TextView tvHoTen, tvMaLop, tvDiem, tvEmail;
+ 
+        SvViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvHoTen = itemView.findViewById(R.id.tvHoTen);
+            tvMaLop = itemView.findViewById(R.id.tvMaLop);
+            tvDiem = itemView.findViewById(R.id.tvDiem);
+            tvEmail = itemView.findViewById(R.id.tvEmail);
+        }
+    }
+ 
+    private final List<SinhVien> danhSach;
+    private final OnSuKien suKien;
+ 
+    public SinhVienAdapter(List<SinhVien> danhSach, OnSuKien suKien) {
+        this.danhSach = danhSach;
+        this.suKien = suKien;
+    }
+ 
+    @NonNull
+    @Override
+    public SvViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_sinh_vien, parent, false);
+        return new SvViewHolder(v);
+    }
+ 
+    @Override
+    public void onBindViewHolder(@NonNull SvViewHolder holder, int position) {
+        SinhVien sv = danhSach.get(position);
+        holder.tvHoTen.setText(sv.getHoTen());
+        holder.tvMaLop.setText(sv.getMaSv() + " Â· " + sv.getLop());
+        holder.tvDiem.setText(sv.diemHienThi());
+ 
+        // Email cÃ³ thá»ƒ null â€” áº©n háº³n dÃ²ng Ä‘Ã³ thay vÃ¬ hiá»‡n chá»¯ "null"
+        if (sv.getEmail() == null || sv.getEmail().trim().isEmpty()) {
+            holder.tvEmail.setVisibility(View.GONE);
+        } else {
+            holder.tvEmail.setVisibility(View.VISIBLE);
+            holder.tvEmail.setText(sv.getEmail());
+        }
+ 
+        holder.itemView.setOnClickListener(v -> {
+            // Láº¥y vá»‹ trÃ­ Táº I THá»œI ÄIá»‚M Báº¤M, khÃ´ng dÃ¹ng biáº¿n position cá»§a onBind:
+            // danh sÃ¡ch cÃ³ thá»ƒ Ä‘Ã£ Ä‘á»•i sau khi bind.
+            int vt = holder.getBindingAdapterPosition();
+            if (vt != RecyclerView.NO_POSITION && suKien != null) {
+                suKien.onBam(danhSach.get(vt));
+            }
+        });
+ 
+        holder.itemView.setOnLongClickListener(v -> {
+            int vt = holder.getBindingAdapterPosition();
+            if (vt != RecyclerView.NO_POSITION && suKien != null) {
+                suKien.onBamGiu(danhSach.get(vt));
+                return true;    // true = Ä‘Ã£ xá»­ lÃ½, Ä‘á»«ng gá»i tiáº¿p onClick
+            }
+            return false;
+        });
+    }
+ 
+    @Override
+    public int getItemCount() {
+        return danhSach.size();
+    }
+}
+DÃ¹ng getBindingAdapterPosition(), Ä‘á»«ng dÃ¹ng biáº¿n position
+Biáº¿n 
+position
+ trong 
+onBindViewHolder
+ lÃ  vá»‹ trÃ­ 
+táº¡i thá»i Ä‘iá»ƒm bind
+. Sau khi báº¡n xÃ³a má»™t dÃ²ng, nÃ³ Ä‘Ã£ sai.
+holder.getBindingAdapterPosition()
+ tráº£ vá» vá»‹ trÃ­ 
+táº¡i thá»i Ä‘iá»ƒm báº¥m
+ â€” Ä‘Ã³ má»›i lÃ  vá»‹ trÃ­ Ä‘Ãºng.
+LuÃ´n kiá»ƒm tra 
+!= RecyclerView.NO_POSITION
+ trÆ°á»›c khi dÃ¹ng, vÃ¬ hÃ m nÃ y tráº£ vá» âˆ’1 khi view Ä‘ang trong quÃ¡ trÃ¬nh bá»‹ gá»¡.
+Pháº§n 7. FormActivity â€” má»™t mÃ n hÃ¬nh cho hai viá»‡c (â‰ˆ 20 phÃºt)
+Báº¡n sáº½ bá»‹ cÃ¡m dá»— viáº¿t hai Activity: 
+ThemActivity
+ vÃ  
+SuaActivity
+. 
+Äá»«ng.
+Náº¿u viáº¿t hai Activity riÃªng
+Náº¿u dÃ¹ng chung má»™t Form
+Hai tá»‡p layout gáº§n giá»‘ng há»‡t nhau
+Má»™t tá»‡p layout duy nháº¥t
+Quy táº¯c kiá»ƒm tra dá»¯ liá»‡u viáº¿t hai láº§n
+Viáº¿t má»™t láº§n
+Ba tuáº§n sau thÃªm quy táº¯c má»›i, sá»­a má»™t bÃªn quÃªn bÃªn kia
+KhÃ´ng thá»ƒ lá»‡ch
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+ 
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+ 
+/**
+ * Má»˜T mÃ n hÃ¬nh dÃ¹ng cho Cáº¢ hai viá»‡c: thÃªm má»›i vÃ  sá»­a.
+ *
+ * PhÃ¢n biá»‡t báº±ng dá»¯ liá»‡u nháº­n qua Intent:
+ *   - khÃ´ng cÃ³ EXTRA_SINH_VIEN  â†’ Ä‘ang thÃªm má»›i
+ *   - cÃ³ EXTRA_SINH_VIEN        â†’ Ä‘ang sá»­a dÃ²ng Ä‘Ã³
+ *
+ * Viáº¿t hai Activity gáº§n giá»‘ng nhau lÃ  cÃ¡ch cháº¯c cháº¯n Ä‘á»ƒ sau nÃ y sá»­a sÃ³t má»™t bÃªn.
+ */
+public class FormActivity extends AppCompatActivity {
+ 
+    public static final String EXTRA_SINH_VIEN = "extra_sinh_vien";
+ 
+    /** HÃ m tiá»‡n Ã­ch Ä‘á»ƒ mÃ n hÃ¬nh gá»i khÃ´ng pháº£i nhá»› tÃªn khÃ³a Intent. */
+    public static Intent intentThemMoi(Context ctx) {
+        return new Intent(ctx, FormActivity.class);
+    }
+ 
+    public static Intent intentSua(Context ctx, SinhVien sv) {
+        Intent i = new Intent(ctx, FormActivity.class);
+        i.putExtra(EXTRA_SINH_VIEN, sv);
+        return i;
+    }
+ 
+    private SinhVienDao dao;
+    private SinhVien dangSua;          // null = thÃªm má»›i
+ 
+    private EditText edtMaSv, edtHoTen, edtLop, edtDiem, edtEmail;
+ 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_form);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.form_root), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+ 
+        dao = new SinhVienDao(this);
+ 
+        edtMaSv = findViewById(R.id.edtMaSv);
+        edtHoTen = findViewById(R.id.edtHoTen);
+        edtLop = findViewById(R.id.edtLop);
+        edtDiem = findViewById(R.id.edtDiem);
+        edtEmail = findViewById(R.id.edtEmail);
+        TextView tvTieuDe = findViewById(R.id.tvTieuDe);
+        Button btnLuu = findViewById(R.id.btnLuu);
+        Button btnHuy = findViewById(R.id.btnHuy);
+ 
+        // getSerializableExtra(String) bá»‹ Ä‘Ã¡nh dáº¥u lá»—i thá»i tá»« API 33, nhÆ°ng báº£n
+        // hai tham sá»‘ láº¡i chá»‰ cÃ³ tá»« API 33. minSdk cá»§a mÃ´n lÃ  24 nÃªn ta dÃ¹ng báº£n cÅ©.
+        Object nhan = getIntent().getSerializableExtra(EXTRA_SINH_VIEN);
+        if (nhan instanceof SinhVien) {
+            dangSua = (SinhVien) nhan;
+            tvTieuDe.setText(R.string.tieu_de_sua);
+            btnLuu.setText(R.string.nut_cap_nhat);
+            dienLenMan(dangSua);
+        } else {
+            tvTieuDe.setText(R.string.tieu_de_them);
+            btnLuu.setText(R.string.nut_them);
+        }
+ 
+        btnLuu.setOnClickListener(v -> luu());
+        btnHuy.setOnClickListener(v -> {
+            setResult(RESULT_CANCELED);
+            finish();
+        });
+    }
+ 
+    private void dienLenMan(SinhVien sv) {
+        edtMaSv.setText(sv.getMaSv());
+        edtHoTen.setText(sv.getHoTen());
+        edtLop.setText(sv.getLop());
+        edtDiem.setText(sv.diemHienThi());
+        edtEmail.setText(sv.getEmail() == null ? "" : sv.getEmail());
+    }
+ 
+    /**
+     * Kiá»ƒm tra dá»¯ liá»‡u rá»“i ghi xuá»‘ng CSDL.
+     *
+     * Má»i lá»—i Ä‘á»u bÃ¡o báº±ng setError ngay trÃªn Ã´ nháº­p sai vÃ  Ä‘áº·t con trá» vÃ o Ä‘Ã³,
+     * thay vÃ¬ Toast chung chung "dá»¯ liá»‡u khÃ´ng há»£p lá»‡".
+     */
+    private void luu() {
+        String maSv = edtMaSv.getText().toString().trim();
+        String hoTen = edtHoTen.getText().toString().trim();
+        String lop = edtLop.getText().toString().trim();
+        String sDiem = edtDiem.getText().toString().trim();
+        String email = edtEmail.getText().toString().trim();
+ 
+        if (maSv.isEmpty()) { baoLoi(edtMaSv, getString(R.string.loi_ma_trong)); return; }
+        if (hoTen.isEmpty()) { baoLoi(edtHoTen, getString(R.string.loi_ten_trong)); return; }
+ 
+        double diem;
+        if (sDiem.isEmpty()) {
+            diem = 0;
+        } else {
+            try {
+                diem = Double.parseDouble(sDiem.replace(',', '.'));
+            } catch (NumberFormatException e) {
+                baoLoi(edtDiem, getString(R.string.loi_diem_khong_phai_so));
+                return;
+            }
+        }
+        if (diem < 0 || diem > 10) {
+            baoLoi(edtDiem, getString(R.string.loi_diem_ngoai_khoang));
+            return;
+        }
+        if (!email.isEmpty() && !email.contains("@")) {
+            baoLoi(edtEmail, getString(R.string.loi_email));
+            return;
+        }
+ 
+        long idHienTai = (dangSua == null) ? -1 : dangSua.getId();
+ 
+        // Kiá»ƒm tra trÃ¹ng mÃ£ TRÆ¯á»šC khi ghi, Ä‘á»ƒ bÃ¡o lá»—i ngay trÃªn Ã´ nháº­p.
+        // (RÃ ng buá»™c UNIQUE trong CSDL váº«n lÃ  lá»›p cháº·n cuá»‘i cÃ¹ng.)
+        if (dao.trungMaSv(maSv, idHienTai)) {
+            baoLoi(edtMaSv, getString(R.string.loi_ma_trung));
+            return;
+        }
+ 
+        String emailLuu = email.isEmpty() ? null : email;
+ 
+        if (dangSua == null) {
+            SinhVien moi = new SinhVien(maSv, hoTen, lop, diem, emailLuu);
+            long id = dao.themMoi(moi);
+            if (id == -1) {
+                baoLoi(edtMaSv, getString(R.string.loi_ma_trung));
+                return;
+            }
+        } else {
+            dangSua.setMaSv(maSv);
+            dangSua.setHoTen(hoTen);
+            dangSua.setLop(lop);
+            dangSua.setDiem(diem);
+            dangSua.setEmail(emailLuu);
+            int soDong = dao.capNhat(dangSua);
+            if (soDong == 0) {
+                // KhÃ´ng cÃ³ dÃ²ng nÃ o khá»›p id â€” báº£n ghi Ä‘Ã£ bá»‹ xÃ³a á»Ÿ nÆ¡i khÃ¡c.
+                baoLoi(edtMaSv, getString(R.string.loi_khong_con));
+                return;
+            }
+        }
+ 
+        setResult(RESULT_OK);
+        finish();
+    }
+ 
+    private void baoLoi(EditText o, String thongBao) {
+        o.setError(thongBao);
+        o.requestFocus();
+    }
+ 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        dao.dong();
+    }
+}
+7.1. Kiá»ƒm tra dá»¯ liá»‡u á»Ÿ ba lá»›p
+Lá»›p
+Cháº·n gÃ¬
+NgÆ°á»i dÃ¹ng tháº¥y gÃ¬
+1. Giao diá»‡n (XML)
+inputType="numberDecimal"
+ â€” bÃ n phÃ­m chá»‰ hiá»‡n sá»‘
+KhÃ´ng gÃµ Ä‘Æ°á»£c chá»¯ vÃ o Ã´ Ä‘iá»ƒm
+2. MÃ£ Java (Form)
+Rá»—ng, sai Ä‘á»‹nh dáº¡ng, Ä‘iá»ƒm ngoÃ i 0â€“10, mÃ£ trÃ¹ng
+Viá»n Ä‘á» vÃ  thÃ´ng bÃ¡o ngay trÃªn Ã´ nháº­p sai
+3. CSDL (CREATE TABLE)
+NOT NULL
+, 
+UNIQUE
+ â€” chá»‘t cháº·n cuá»‘i cÃ¹ng
+insert
+ tráº£ vá» âˆ’1
+VÃ¬ sao cáº§n cáº£ ba? Lá»›p 1 vÃ  2 lÃ  Ä‘á»ƒ ngÆ°á»i dÃ¹ng 
+Ä‘á»¡ khÃ³ chá»‹u
+. Lá»›p 3 lÃ  Ä‘á»ƒ dá»¯ liá»‡u 
+khÃ´ng há»ng
+. Chá»‰ cÃ³ lá»›p 3 lÃ  khÃ´ng thá»ƒ vÆ°á»£t qua â€” nhÆ°ng nÃ³ cÅ©ng lÃ  lá»›p cho thÃ´ng bÃ¡o lá»—i khÃ³ hiá»ƒu nháº¥t (
+UNIQUE constraint failed: sinh_vien.ma_sv
+), nÃªn Ä‘á»«ng dá»±a vÃ o nÃ³ má»™t mÃ¬nh.
+Chi tiáº¿t dá»… bá» sÃ³t nháº¥t cá»§a cáº£ bÃ i
+HÃ m 
+trungMaSv(maSv, idDangSua)
+ cÃ³ má»‡nh Ä‘á» 
+AND id <> ?
+ Ä‘á»ƒ 
+loáº¡i chÃ­nh dÃ²ng Ä‘ang sá»­a
+ ra khá»i phÃ©p kiá»ƒm tra.
+Thiáº¿u má»‡nh Ä‘á» Ä‘Ã³ thÃ¬ khi báº¡n sá»­a má»™t báº£n ghi mÃ  
+khÃ´ng Ä‘á»•i
+ mÃ£ sinh viÃªn, hÃ m sáº½ bÃ¡o "mÃ£ Ä‘Ã£ tá»“n táº¡i" â€” vÃ  báº¡n khÃ´ng bao giá» lÆ°u Ä‘Æ°á»£c gÃ¬.
+Khi thÃªm má»›i, truyá»n 
+idDangSua = -1
+ (khÃ´ng cÃ³ dÃ²ng nÃ o mang id Ä‘Ã³, nÃªn khÃ´ng loáº¡i trá»« dÃ²ng nÃ o).
+7.2. VÃ¬ sao dÃ¹ng setError thay vÃ¬ Toast
+setError
+ hiá»‡n thÃ´ng bÃ¡o 
+ngay trÃªn Ã´ nháº­p sai
+, kÃ¨m 
+requestFocus()
+ Ä‘á»ƒ con trá» nháº£y vÃ o Ä‘Ã³.
+Toast hiá»‡n á»Ÿ giá»¯a mÃ n hÃ¬nh, biáº¿n máº¥t sau hai giÃ¢y, vÃ  khÃ´ng nÃ³i Ã´ nÃ o sai.
+NgÆ°á»i dÃ¹ng Ä‘iá»n nÄƒm Ã´ mÃ  chá»‰ nháº­n Ä‘Æ°á»£c "dá»¯ liá»‡u khÃ´ng há»£p lá»‡" sáº½ pháº£i tá»± Ä‘oÃ¡n. ÄÃ³ lÃ  tráº£i nghiá»‡m tá»‡.
+Pháº§n 8. MainActivity (â‰ˆ 25 phÃºt)
+package vn.edu.vhu.ltdd.a13crud;
+ 
+import android.os.Bundle;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+ 
+import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+ 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
+ 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+ 
+public class MainActivity extends AppCompatActivity implements SinhVienAdapter.OnSuKien {
+ 
+    // TODO: thay 2201234567 báº±ng MSSV cá»§a báº¡n
+    private static final String TAG = "A13_2201234567";
+ 
+    private SinhVienDao dao;
+    private final List<SinhVien> danhSach = new ArrayList<>();
+    private SinhVienAdapter adapter;
+ 
+    private RecyclerView rv;
+    private TextView tvTrong, tvThongKe;
+ 
+    private String tuKhoa = "";
+    private int kieuSapXep = SinhVienDao.SX_HO_TEN;
+ 
+    /**
+     * Activity Result API (Ä‘Ã£ há»c á»Ÿ A5): Ä‘Äƒng kÃ½ Má»˜T Láº¦N á»Ÿ onCreate,
+     * dÃ¹ng láº¡i cho cáº£ thÃªm má»›i láº«n sá»­a. Khi mÃ n hÃ¬nh Form Ä‘Ã³ng vá»›i RESULT_OK
+     * thÃ¬ ta náº¡p láº¡i danh sÃ¡ch.
+     */
+    private final ActivityResultLauncher<android.content.Intent> moForm =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), kq -> {
+                if (kq.getResultCode() == RESULT_OK) {
+                    napLai();
+                    Snackbar.make(rv, R.string.da_luu, Snackbar.LENGTH_SHORT).show();
+                }
+            });
+ 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+ 
+        // Template Empty Views Activity dÃ¹ng theme NoActionBar, nÃªn pháº£i tá»±
+        // khai bÃ¡o Toolbar lÃ m thanh hÃ nh Ä‘á»™ng. Thiáº¿u dÃ²ng nÃ y thÃ¬ menu
+        // (Ã´ tÃ¬m kiáº¿m, sáº¯p xáº¿p) KHÃ”NG hiá»‡n ra dÃ¹ onCreateOptionsMenu váº«n cháº¡y.
+        setSupportActionBar(findViewById(R.id.toolbar));
+ 
+        dao = new SinhVienDao(this);
+ 
+        rv = findViewById(R.id.rvSinhVien);
+        tvTrong = findViewById(R.id.tvTrong);
+        tvThongKe = findViewById(R.id.tvThongKe);
+        FloatingActionButton fab = findViewById(R.id.fabThem);
+ 
+        adapter = new SinhVienAdapter(danhSach, this);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+        rv.setAdapter(adapter);
+ 
+        fab.setOnClickListener(v -> moForm.launch(FormActivity.intentThemMoi(this)));
+ 
+        napLai();
+    }
+ 
+    // ------------------------------------------------------------- menu ----
+ 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+ 
+        // SearchView náº±m trong thanh cÃ´ng cá»¥. Láº¥y ra tá»« MenuItem Ä‘á»ƒ gáº¯n sá»± kiá»‡n.
+        MenuItem mTim = menu.findItem(R.id.action_tim);
+        SearchView sv = (SearchView) mTim.getActionView();
+        if (sv != null) {
+            sv.setQueryHint(getString(R.string.goi_y_tim));
+            sv.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String query) {
+                    return false;   // false = Ä‘á»ƒ há»‡ thá»‘ng Ä‘Ã³ng bÃ n phÃ­m nhÆ° bÃ¬nh thÆ°á»ng
+                }
+ 
+                @Override
+                public boolean onQueryTextChange(String newText) {
+                    tuKhoa = newText;   // lá»c ngay khi gÃµ
+                    napLai();
+                    return true;
+                }
+            });
+        }
+        return true;
+    }
+ 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        // Tá»« AGP 8, R.id KHÃ”NG cÃ²n lÃ  háº±ng sá»‘ nÃªn khÃ´ng dÃ¹ng switch-case Ä‘Æ°á»£c ná»¯a.
+        if (id == R.id.action_sx_ten) {
+            kieuSapXep = SinhVienDao.SX_HO_TEN;
+            napLai();
+            return true;
+        } else if (id == R.id.action_sx_diem) {
+            kieuSapXep = SinhVienDao.SX_DIEM_GIAM;
+            napLai();
+            return true;
+        } else if (id == R.id.action_sx_ma) {
+            kieuSapXep = SinhVienDao.SX_MA_SV;
+            napLai();
+            return true;
+        } else if (id == R.id.action_xoa_het) {
+            hoiXoaHet();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+ 
+    // ------------------------------------------------- sá»± kiá»‡n cá»§a adapter --
+ 
+    @Override
+    public void onBam(SinhVien sv) {
+        moForm.launch(FormActivity.intentSua(this, sv));
+    }
+ 
+    @Override
+    public void onBamGiu(SinhVien sv) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.hoi_xoa_tieu_de)
+                .setMessage(getString(R.string.hoi_xoa_noi_dung, sv.getHoTen()))
+                .setNegativeButton(R.string.huy, null)
+                .setPositiveButton(R.string.xoa, (d, w) -> xoaCoHoanTac(sv))
+                .show();
+    }
+ 
+    /**
+     * XÃ³a kÃ¨m HoÃ n tÃ¡c.
+     *
+     * HoÃ n tÃ¡c á»Ÿ Ä‘Ã¢y KHÃ”NG pháº£i chÃ¨n láº¡i vÃ o danh sÃ¡ch trÃªn mÃ n hÃ¬nh,
+     * mÃ  lÃ  chÃ¨n láº¡i vÃ o CSDL â€” vÃ¬ dÃ²ng Ä‘Ã£ bá»‹ xÃ³a tháº­t. id cÅ© khÃ´ng giá»¯ Ä‘Æ°á»£c
+     * (SQLite cáº¥p id má»›i), nhÆ°ng má»i dá»¯ liá»‡u khÃ¡c thÃ¬ nguyÃªn váº¹n.
+     */
+    private void xoaCoHoanTac(SinhVien sv) {
+        int soDong = dao.xoa(sv.getId());
+        Log.d(TAG, "xoa id=" + sv.getId() + " â†’ " + soDong + " dÃ²ng");
+        napLai();
+ 
+        Snackbar.make(rv, getString(R.string.da_xoa, sv.getHoTen()), Snackbar.LENGTH_LONG)
+                .setAction(R.string.hoan_tac, v -> {
+                    SinhVien lai = new SinhVien(sv.getMaSv(), sv.getHoTen(),
+                            sv.getLop(), sv.getDiem(), sv.getEmail());
+                    dao.themMoi(lai);
+                    napLai();
+                })
+                .show();
+    }
+ 
+    private void hoiXoaHet() {
+        if (danhSach.isEmpty()) {
+            Snackbar.make(rv, R.string.khong_co_gi_de_xoa, Snackbar.LENGTH_SHORT).show();
+            return;
+        }
+        final int soLuong = danhSach.size();
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.hoi_xoa_het_tieu_de)
+                .setMessage(getString(R.string.hoi_xoa_het_noi_dung, soLuong))
+                .setNegativeButton(R.string.huy, null)
+                .setPositiveButton(R.string.xoa_het_nut, (d, w) -> {
+                    List<Long> ids = new ArrayList<>();
+                    for (SinhVien sv : danhSach) ids.add(sv.getId());
+                    int n = dao.xoaNhieu(ids);          // má»™t giao dá»‹ch duy nháº¥t
+                    napLai();
+                    Snackbar.make(rv, getString(R.string.da_xoa_n, n), Snackbar.LENGTH_SHORT).show();
+                })
+                .show();
+    }
+ 
+    // ----------------------------------------------------------- náº¡p láº¡i ---
+ 
+    /** Äá»c láº¡i tá»« CSDL theo tá»« khÃ³a + kiá»ƒu sáº¯p xáº¿p hiá»‡n táº¡i, rá»“i váº½ láº¡i mÃ n hÃ¬nh. */
+    private void napLai() {
+        List<SinhVien> moi = dao.danhSach(tuKhoa, kieuSapXep);
+        danhSach.clear();
+        danhSach.addAll(moi);
+        adapter.notifyDataSetChanged();
+ 
+        boolean trong = danhSach.isEmpty();
+        tvTrong.setVisibility(trong ? View.VISIBLE : View.GONE);
+        rv.setVisibility(trong ? View.GONE : View.VISIBLE);
+        tvTrong.setText(tuKhoa.isEmpty() ? R.string.chua_co_du_lieu : R.string.khong_tim_thay);
+ 
+        tvThongKe.setText(String.format(Locale.US, "%s: %d  Â·  %s: %.2f",
+                getString(R.string.tong_so), dao.dem(),
+                getString(R.string.diem_tb), dao.diemTrungBinh()));
+    }
+ 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        dao.dong();
+    }
+}
+8.1. SearchView trÃªn thanh cÃ´ng cá»¥
+Khai bÃ¡o trong 
+menu_main.xml
+ vá»›i 
+app:actionViewClass
+ vÃ  
+app:showAsAction="ifRoom|collapseActionView"
+.
+Trong 
+onCreateOptionsMenu
+, láº¥y ra báº±ng 
+menu.findItem(R.id.action_tim).getActionView()
+ rá»“i Ã©p kiá»ƒu.
+Gáº¯n 
+OnQueryTextListener
+. HÃ m 
+onQueryTextChange
+ cháº¡y 
+má»—i láº§n gÃµ má»™t kÃ½ tá»±
+ â€” Ä‘Ã³ lÃ  lÃ½ do danh sÃ¡ch lá»c ngay.
+onQueryTextSubmit
+ tráº£ vá» 
+false
+ Ä‘á»ƒ há»‡ thá»‘ng tá»± Ä‘Ã³ng bÃ n phÃ­m nhÆ° bÃ¬nh thÆ°á»ng.
+Menu khÃ´ng hiá»‡n ra?
+Template 
+Empty Views Activity
+ dÃ¹ng theme 
+NoActionBar
+, nÃªn khÃ´ng cÃ³ thanh hÃ nh Ä‘á»™ng sáºµn.
+Pháº£i tá»± khai bÃ¡o 
+Toolbar
+ trong layout vÃ  gá»i 
+setSupportActionBar(findViewById(R.id.toolbar))
+ trong 
+onCreate
+.
+Thiáº¿u dÃ²ng Ä‘Ã³ thÃ¬ 
+onCreateOptionsMenu
+ váº«n cháº¡y nhÆ°ng khÃ´ng cÃ³ chá»— nÃ o Ä‘á»ƒ váº½ menu.
+8.2. R.id khÃ´ng cÃ²n lÃ  háº±ng sá»‘
+Tá»« Android Gradle Plugin 8, cÃ¡c giÃ¡ trá»‹ trong 
+R.id
+ 
+khÃ´ng cÃ²n lÃ  háº±ng sá»‘ biÃªn dá»‹ch
+. VÃ¬ váº­y 
+switch (item.getItemId())
+ khÃ´ng biÃªn dá»‹ch Ä‘Æ°á»£c ná»¯a. Pháº£i dÃ¹ng chuá»—i 
+if â€“ else if
+:
+int id = item.getItemId();
+if (id == R.id.action_sx_ten) { ... return true; }
+else if (id == R.id.action_sx_diem) { ... return true; }
+return super.onOptionsItemSelected(item);
+8.3. Activity Result API
+ÄÃ£ há»c á»Ÿ A5. Äiá»ƒm cáº§n nhá»›: 
+registerForActivityResult
+ pháº£i Ä‘Æ°á»£c gá»i 
+khi khai bÃ¡o trÆ°á»ng hoáº·c trong 
+onCreate
+, khÃ´ng bao giá» gá»i trong má»™t sá»± kiá»‡n báº¥m nÃºt â€” Android sáº½ nÃ©m 
+IllegalStateException
+.
+Má»™t launcher duy nháº¥t dÃ¹ng chung cho cáº£ thÃªm má»›i láº«n sá»­a, vÃ¬ cáº£ hai Ä‘á»u má»Ÿ 
+FormActivity
+ vÃ  cáº£ hai Ä‘á»u cáº§n náº¡p láº¡i danh sÃ¡ch khi xong.
+8.4. XÃ³a cÃ³ HoÃ n tÃ¡c
+Hai nguyÃªn táº¯c giao diá»‡n Ä‘Ã¡ng nhá»› cáº£ Ä‘á»i nghá»:
+Thao tÃ¡c phÃ¡ há»§y thÃ¬ pháº£i há»i.
+ NhÆ°ng Ä‘á»«ng há»i quÃ¡ nhiá»u â€” nhiá»u á»©ng dá»¥ng tháº­t bá» háº³n há»™p thoáº¡i vÃ  chá»‰ Ä‘á»ƒ Snackbar HoÃ n tÃ¡c.
+Náº¿u cÃ³ thá»ƒ hoÃ n tÃ¡c thÃ¬ cho hoÃ n tÃ¡c.
+ NÃ³ ráº» hÆ¡n nhiá»u so vá»›i viá»‡c ngÆ°á»i dÃ¹ng máº¥t dá»¯ liá»‡u.
+Äiá»ƒm ká»¹ thuáº­t: hÃ m 
+xoaCoHoanTac
+ giá»¯ Ä‘á»‘i tÆ°á»£ng 
+sv
+ trong bá»™ nhá»› sau khi dÃ²ng trong cÆ¡ sá»Ÿ dá»¯ liá»‡u Ä‘Ã£ biáº¿n máº¥t, nÃªn chÃ¨n láº¡i Ä‘Æ°á»£c. 
+HoÃ n tÃ¡c á»Ÿ Ä‘Ã¢y lÃ  chÃ¨n láº¡i, khÃ´ng pháº£i khÃ´i phá»¥c
+ â€” SQLite cáº¥p 
+id
+ má»›i, nhÆ°ng toÃ n bá»™ ná»™i dung thÃ¬ nguyÃªn váº¹n, vÃ  vá»›i ngÆ°á»i dÃ¹ng thÃ¬ nhÆ° nhau.
+Náº¿u nghiá»‡p vá»¥ cáº§n hoÃ n tÃ¡c lÃ¢u hÆ¡n vÃ i giÃ¢y
+CÃ¡ch lÃ m khÃ¡c háº³n, gá»i lÃ  
+xÃ³a má»m
+: thÃªm cá»™t 
+da_xoa INTEGER DEFAULT 0
+, má»i truy váº¥n thÃªm 
+WHERE da_xoa = 0
+, vÃ  dá»n dáº¹p Ä‘á»‹nh ká»³.
+ÄÃ¢y cÅ©ng chÃ­nh lÃ  má»™t trong hai lá»±a chá»n nÃ¢ng cao cá»§a bÃ i táº­p vá» nhÃ .
+Pháº§n 9. Gá»¡ lá»—i
+Triá»‡u chá»©ng
+NhÃ¬n vÃ o Ä‘Ã¢u trÆ°á»›c
+NguyÃªn nhÃ¢n thÆ°á»ng gáº·p
+Báº¥m LÆ°u khÃ´ng tháº¥y gÃ¬ Ä‘á»•i
+In giÃ¡ trá»‹ 
+update
+ tráº£ vá»
+id
+ báº±ng 0 hoáº·c âˆ’1, 
+WHERE
+ khÃ´ng khá»›p dÃ²ng nÃ o
+Crash 
+no such column: email
+Database Inspector â†’ cáº¥u trÃºc báº£ng
+QuÃªn tÄƒng 
+DB_VERSION
+, hoáº·c 
+onUpgrade
+ khÃ´ng cháº¡y
+ThÃªm má»›i im láº·ng tháº¥t báº¡i
+insert
+ tráº£ vá» âˆ’1
+TrÃ¹ng mÃ£ sinh viÃªn (vi pháº¡m rÃ ng buá»™c 
+UNIQUE
+)
+TÃ¬m kiáº¿m khÃ´ng ra gÃ¬
+In cÃ¢u truy váº¥n + tham sá»‘ ra Logcat
+Thiáº¿u dáº¥u 
+%
+ á»Ÿ hai Ä‘áº§u tá»« khÃ³a
+XÃ³a xong danh sÃ¡ch váº«n Ä‘á»§
+CÃ³ gá»i 
+napLai()
+ sau khi xÃ³a khÃ´ng
+QuÃªn náº¡p láº¡i tá»« cÆ¡ sá»Ÿ dá»¯ liá»‡u
+Sá»­a báº£n ghi nÃ o cÅ©ng bÃ¡o mÃ£ trÃ¹ng
+HÃ m 
+trungMaSv
+Thiáº¿u má»‡nh Ä‘á» 
+AND id <> ?
+Menu khÃ´ng hiá»‡n
+onCreate
+QuÃªn 
+setSupportActionBar(...)
+Máº¹o dÃ¹ng Database Inspector hiá»‡u quáº£ nháº¥t
+Cá»­a sá»• nÃ y cÃ³ Ã´ gÃµ cÃ¢u SQL tá»± do. GÃµ tháº³ng cÃ¢u 
+UPDATE
+ cá»§a báº¡n vÃ o Ä‘Ã³, thay dáº¥u 
+?
+ báº±ng giÃ¡ trá»‹ tháº­t.
+Cháº¡y Ä‘Ãºng khi gÃµ tay nghÄ©a lÃ  
+cÃ¢u lá»‡nh khÃ´ng sai
+ â€” lá»—i náº±m á»Ÿ tham sá»‘ mÃ  mÃ£ Java truyá»n vÃ o.
+Cháº¡y sai khi gÃµ tay nghÄ©a lÃ  cÃ¢u lá»‡nh sai. Sá»­a á»Ÿ Ä‘Ã³ cho tá»›i khi Ä‘Ãºng rá»“i má»›i mang vÃ o mÃ£.
+Pháº§n 10. Báº£ng kiá»ƒm thá»­ â€” cháº¡y Ä‘á»§ 10 tÃ¬nh huá»‘ng
+Báº£ng nÃ y lÃ  
+phá»¥ lá»¥c báº¯t buá»™c
+ cá»§a bÃ¡o cÃ¡o. Cá»™t cuá»‘i ghi káº¿t quáº£ 
+tháº­t
+ khi báº¡n cháº¡y, khÃ´ng chÃ©p láº¡i ká»³ vá»ng.
+#
+TÃ¬nh huá»‘ng
+Káº¿t quáº£ Ä‘Ãºng
+Káº¿t quáº£ tháº­t
+1
+ThÃªm sinh viÃªn má»›i há»£p lá»‡
+Xuáº¥t hiá»‡n trong danh sÃ¡ch, tá»•ng sá»‘ tÄƒng 1
+
+2
+ThÃªm vá»›i mÃ£ SV Ä‘Ã£ tá»“n táº¡i
+BÃ¡o lá»—i Ä‘á» trÃªn Ã´ mÃ£, KHÃ”NG thÃªm
+
+3
+Sá»­a há» tÃªn rá»“i báº¥m Cáº­p nháº­t
+Danh sÃ¡ch Ä‘á»•i ngay; táº¯t app má»Ÿ láº¡i váº«n Ä‘á»•i
+
+4
+Sá»­a mÃ£ SV thÃ nh mÃ£ cá»§a ngÆ°á»i khÃ¡c
+BÃ¡o lá»—i, KHÃ”NG ghi Ä‘Ã¨
+
+5
+Sá»­a thÃ´ng tin mÃ  GIá»® NGUYÃŠN mÃ£ SV
+Cho phÃ©p lÆ°u bÃ¬nh thÆ°á»ng
+
+6
+Báº¥m giá»¯ má»™t dÃ²ng â†’ XÃ³a â†’ HoÃ n tÃ¡c
+DÃ²ng trá»Ÿ láº¡i vá»›i Ä‘áº§y Ä‘á»§ thÃ´ng tin
+
+7
+Nháº­p Ä‘iá»ƒm 11, rá»“i nháº­p âˆ’1
+BÃ¡o lá»—i, khÃ´ng lÆ°u
+
+8
+GÃµ má»™t dáº¥u nhÃ¡y Ä‘Æ¡n vÃ o Ã´ tÃ¬m kiáº¿m
+KhÃ´ng crash, tráº£ danh sÃ¡ch rá»—ng
+
+9
+Äá»•i kiá»ƒu sáº¯p xáº¿p rá»“i xoay mÃ¡y
+Danh sÃ¡ch giá»¯ Ä‘Ãºng thá»© tá»±
+
+10
+XÃ³a toÃ n bá»™ rá»“i táº¯t app, má»Ÿ láº¡i
+Váº«n trá»‘ng, hiá»‡n thÃ´ng bÃ¡o danh sÃ¡ch rá»—ng
+
+TÃ¬nh huá»‘ng 5 lÃ  tÃ¬nh huá»‘ng nhiá»u báº¡n lÃ m sai nháº¥t
+ÄÃ¢y lÃ  trÆ°á»ng há»£p sá»­a má»™t báº£n ghi nhÆ°ng 
+khÃ´ng Ä‘á»•i
+ mÃ£ sinh viÃªn.
+Náº¿u hÃ m kiá»ƒm tra trÃ¹ng khÃ´ng loáº¡i trá»« chÃ­nh dÃ²ng Ä‘ang sá»­a, nÃ³ sáº½ bÃ¡o "mÃ£ Ä‘Ã£ tá»“n táº¡i" vÃ  báº¡n khÃ´ng lÆ°u Ä‘Æ°á»£c gÃ¬.
+Pháº§n 11. BÃ i táº­p vá» nhÃ  & thang Ä‘iá»ƒm
+#
+YÃªu cáº§u
+Äiá»ƒm
+1
+Äá»§ bá»‘n tÃ¡c vá»¥ CRUD, má»—i tÃ¡c vá»¥ cháº¡y Ä‘Ãºng trÃªn mÃ¡y tháº­t hoáº·c mÃ¡y áº£o
+3,0
+2
+onUpgrade
+ dÃ¹ng 
+ALTER TABLE
+; dá»¯ liá»‡u cÅ© cÃ²n nguyÃªn sau khi nÃ¢ng báº£n
+1,5
+3
+TÃ¬m kiáº¿m theo tÃªn / mÃ£ / lá»›p + ba kiá»ƒu sáº¯p xáº¿p
+1,5
+4
+Kiá»ƒm tra dá»¯ liá»‡u Ä‘á»§ á»Ÿ cáº£ ba lá»›p, bÃ¡o lá»—i báº±ng 
+setError
+1,0
+5
+Báº£ng kiá»ƒm thá»­ 10 tÃ¬nh huá»‘ng, cÃ³ Ä‘iá»n káº¿t quáº£ tháº­t
+1,0
+6
+Quy cÃ¡ch mÃ£: tÃ¡ch DAO, 
+khÃ´ng cÃ³ cÃ¢u SQL nÃ o trong Activity
+1,0
+7
+NÃ¢ng cao: xÃ³a má»m (cá»™t 
+da_xoa
+) 
+HOáº¶C
+ xuáº¥t danh sÃ¡ch ra tá»‡p CSV
+1,0
+CÃ¡ch cháº¥m má»¥c 2
+Giáº£ng viÃªn sáº½ cÃ i báº£n 
+A12
+ cá»§a báº¡n trÆ°á»›c, nháº­p vÃ i dÃ²ng dá»¯ liá»‡u, rá»“i cÃ i Ä‘Ã¨ báº£n 
+A13
+ lÃªn.
+Dá»¯ liá»‡u cÃ²n: Ä‘Æ°á»£c Ä‘iá»ƒm. Dá»¯ liá»‡u máº¥t: khÃ´ng Ä‘Æ°á»£c Ä‘iá»ƒm.
+HÃ£y tá»± lÃ m Ä‘Ãºng quy trÃ¬nh thá»­ nghiá»‡m á»Ÿ má»¥c 2.3 trÆ°á»›c khi ná»™p.
+Gá»£i Ã½ cho pháº§n nÃ¢ng cao
+XÃ³a má»m:
+ thÃªm cá»™t 
+da_xoa INTEGER NOT NULL DEFAULT 0
+. HÃ m 
+xoa()
+ Ä‘á»•i thÃ nh 
+update
+ Ä‘áº·t 
+da_xoa = 1
+. Má»i truy váº¥n thÃªm 
+WHERE da_xoa = 0
+. ThÃªm má»™t má»¥c menu "ThÃ¹ng rÃ¡c" Ä‘á»ƒ xem vÃ  khÃ´i phá»¥c.
+Xuáº¥t CSV:
+ duyá»‡t danh sÃ¡ch, ghi ra 
+getExternalFilesDir(null)
+, má»—i dÃ²ng má»™t báº£n ghi, cÃ¡c trÆ°á»ng cÃ¡ch nhau báº±ng dáº¥u pháº©y. Nhá»› bá»c giÃ¡ trá»‹ trong dáº¥u nhÃ¡y kÃ©p náº¿u nÃ³ chá»©a dáº¥u pháº©y. Ghi BOM 
+\uFEFF
+ á»Ÿ Ä‘áº§u tá»‡p Ä‘á»ƒ Excel má»Ÿ Ä‘Ãºng tiáº¿ng Viá»‡t.
+CÃ¡ch ná»™p
+Äáº©y mÃ£ lÃªn GitHub, repo Ä‘áº·t tÃªn 
+A13_<MSSV>
+, Ä‘á»ƒ 
+Public
+ hoáº·c má»i giáº£ng viÃªn lÃ m collaborator.
+BÃ¡o cÃ¡o ngáº¯n (Word/PDF): báº£ng 10 tÃ¬nh huá»‘ng + hai áº£nh Database Inspector trÆ°á»›c/sau khi nÃ¢ng 
+DB_VERSION
+.
+Video â‰¤ 2 phÃºt, cÃ³ cáº£nh 
+sá»­a má»™t dÃ²ng â†’ táº¯t háº³n app â†’ má»Ÿ láº¡i â†’ thay Ä‘á»•i váº«n cÃ²n
+.
+Háº¡n: 
+23:59 sau 3 ngÃ y
+ ká»ƒ tá»« buá»•i lab.
+Tuáº§n sau: Lab A14
+Gá»¡ lá»—i, kiá»ƒm thá»­ vÃ  Ä‘Ã³ng gÃ³i á»©ng dá»¥ng. Mang theo 
+chÃ­nh project A13 nÃ y
+ â€” báº¡n sáº½ viáº¿t unit test vÃ  kÃ½ APK cho nÃ³.
+KhÃ´ng lÃ m A13 thÃ¬ tuáº§n sau khÃ´ng cÃ³ gÃ¬ Ä‘á»ƒ lÃ m.
